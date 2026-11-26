@@ -2,19 +2,28 @@ const projectSummaries={
  'knowledge':'Bring company knowledge into the flow of work.',
  'brand-center':'Make every Miro board feel like your brand',
  'curated-templates':'Give teams a better starting point.',
- 'miro-other':'Make everyday work on the canvas flow.',
  'uizard':'Turn Figma components into interactive prototypes.',
  'dealfront-ui':'Bring two products into one shared experience.',
  'dealfront-integrations':'Connect sales data to everyday tools.',
  'dad-game':'A Father’s Day adventure, made with my kids.',
  'sisu-camp':'Make learning together part of the working day.'
 };
+const logoFor={knowledge:'miro','brand-center':'miro','curated-templates':'miro','google-chat':'miro',uizard:'uizard','dealfront-ui':'dealfront','dealfront-integrations':'dealfront',tomtom:'tomtom',uol:'uol',revotv:'revotv'};
+const companyNames={miro:'Miro',dealfront:'Dealfront',tomtom:'TomTom',revotv:'RevoTV',uol:'University of Lodz'};
+function miniProjectLogo(id){
+ if(id==='tax-calculations')return '<img class="mini-project-logo" src="assets/projects/gft-technologies.png" width="212" height="88" alt="GFT Technologies">';
+ const company=moreCaseIds.includes(id)?'miro':logoFor[id];
+ const word=marks[company]?.word;
+ if(!word)return '';
+ const [left,top,right,bottom]=word.box;
+ return `<svg role="img" aria-label="${escapeHTML(companyNames[company]||company)}" viewBox="${left} ${top} ${right-left} ${bottom-top}"><path d="${word.d}"/></svg>`;
+}
 const projectHTML=p=>{
  const c=portfolioCases[p.id];
- const title=c?.title||(p.id==='miro-other'?'More at Miro':p.title);
- const image=c?.cover||c?.images?.[0]||(p.id==='miro-other'?portfolioCases[moreCaseIds[0]].images[0]:null);
- const preview=p.id==='tax-calculations'&&image?renderTaxMockup(image):image?`<img class="project-preview" src="${escapeHTML(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async">`:'<span class="project-preview project-preview-empty" aria-hidden="true"></span>';
- return `<article class="project" id="${p.id}"><a class="project-tile" href="${projectURL(p.id)}" aria-label="${escapeHTML(title)}"><div class="project-visual">${preview}</div><div class="mini-project-footer"><span class="carousel-title" aria-hidden="true">${escapeHTML(title)}</span></div></a></article>`;
+ const title=c?.title||p.title;
+ const image=c?.cover||c?.images?.[0];
+ const preview=p.id==='tax-calculations'&&image?renderTaxMockup(image):image?`<img class="project-preview${p.id==='dealfront-ui'?' dealfront-blue':''}" src="${escapeHTML(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async">`:'<span class="project-preview project-preview-empty" aria-hidden="true"></span>';
+ return `<article class="project" id="${p.id}"><a class="project-tile" href="${projectURL(p.id)}" aria-label="${escapeHTML(title)}"><div class="project-visual">${preview}</div><div class="mini-project-footer"><span class="carousel-title" aria-hidden="true">${escapeHTML(p.id==='dealfront-ui'?p.title:title)}</span>${miniProjectLogo(p.id)}</div></a></article>`;
 };
 document.querySelector('#project-list').innerHTML='<div class="featured-stack">'+featuredWork.map(([id,title],index)=>{
  const image=portfolioCases[id].images[0];
@@ -138,17 +147,16 @@ document.querySelector('#project-list').innerHTML='<div class="featured-stack">'
  render();
 }
 const shelf=[[136,130,[[1042,56],[1099,39],[1150,55],[1210,61]]],[304,133,[[1042,52],[1093,50],[1142,55],[1197,48]]],[472,130,[[1042,50],[1092,51]]],[636,132,[[1042,47],[1088,58]]]];
-const shelfIds=[['knowledge','brand-center','curated-templates','miro-other'],['uizard','dealfront-ui','dealfront-integrations','tomtom'],['revotv','uol'],['dad-game','sisu-camp']];
+const shelfIds=[['knowledge','brand-center','curated-templates','google-chat'],['uizard','dealfront-ui','dealfront-integrations','tomtom'],['revotv','uol'],['dad-game','sisu-camp']];
 const lightCovers=new Set(['brand-center','dealfront-ui','dad-game']);
 const inkFor=id=>lightCovers.has(id)?'#1b1d1b':'#f6f1e4';
-const logoFor={knowledge:'miro','brand-center':'miro','curated-templates':'miro','miro-other':'miro',uizard:'uizard','dealfront-ui':'dealfront','dealfront-integrations':'dealfront',tomtom:'tomtom',uol:'uol',revotv:'revotv'};
 const shelfBooks=shelf.flatMap(([y,h,books],row)=>books.map(([x,w],i)=>{const p=projects.find(p=>p.id===shelfIds[row][i]);return{id:p.id,title:p.title,x,y,w,h,logo:logoFor[p.id],ink:inkFor(p.id)};}));
 // Hand-drawn, ink-only marks on the binder fronts.
 const ink='fill="none" stroke="#1d201e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#ink-wobble)"';
 // Binder labels: every brand icon is the size of the Miro tile (ICON) and every word has the same x-height (LETTER),
 // centred on the binder's front face (measured from the illustration). Reads bottom to top.
 const ICON=16,LETTER=8.5,GAP=4.5;
-const faces={knowledge:[1077,203],'brand-center':[1121,203],'curated-templates':[1184.5,203],'miro-other':[1246.5,203],uizard:[1072.5,374],'dealfront-ui':[1120.5,374],'dealfront-integrations':[1173.5,374],tomtom:[1224,374],revotv:[1070.5,540],uol:[1122,540],'dad-game':[1064.5,705],'sisu-camp':[1124,705]};
+const faces={knowledge:[1077,203],'brand-center':[1121,203],'curated-templates':[1184.5,203],'google-chat':[1246.5,203],uizard:[1072.5,374],'dealfront-ui':[1120.5,374],'dealfront-integrations':[1173.5,374],tomtom:[1224,374],revotv:[1070.5,540],uol:[1122,540],'dad-game':[1064.5,705],'sisu-camp':[1124,705]};
 const label=(b,parts)=>{const [cx,cy]=faces[b.id];const total=parts.reduce((t,p,i)=>t+p.w+(i?GAP:0),0);let x=-total/2;
  const inner=parts.map((p,i)=>{const out=p.draw(x+(i?GAP:0));x+=p.w+(i?GAP:0);return out;}).join('');
  return`<g transform="translate(${cx} ${cy}) rotate(-90)" fill="${b.ink}" opacity="${b.ink==='#1b1d1b'?.9:1}"${b.logo?' filter="url(#xerox)"':''}>${inner}</g>`;};
@@ -316,18 +324,4 @@ document.querySelectorAll('.featured-work').forEach(card=>{
  footer.className='featured-footer';
  description.before(footer);
  footer.append(description,logo);
-});
-
-const companyNames={miro:'Miro',dealfront:'Dealfront',tomtom:'TomTom',revotv:'RevoTV',uol:'University of Lodz'};
-document.querySelectorAll('.more-work .project').forEach(card=>{
- const footer=card.querySelector('.mini-project-footer');
- if(card.id==='tax-calculations'){
-  footer.insertAdjacentHTML('beforeend', '<img class="mini-project-logo" src="assets/projects/gft-technologies.png" width="212" height="88" alt="GFT Technologies">');
-  return;
- }
- const company=logoFor[card.id];
- const word=marks[company]?.word;
- if(!word)return;
- const [left,top,right,bottom]=word.box;
- footer.insertAdjacentHTML('beforeend', `<svg role="img" aria-label="${escapeHTML(companyNames[company]||company)}" viewBox="${left} ${top} ${right-left} ${bottom-top}"><path d="${word.d}"/></svg>`);
 });

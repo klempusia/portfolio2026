@@ -361,7 +361,7 @@ const portfolioCases = {
     "status": "Research, concepts and a shadow build · not shipped at handoff",
     "intro": "My Brand Themes work led into a broader question: how do text and colour controls fit into a simpler toolbar system? I contributed analysis, coded concepts, research synthesis and an information-architecture proposal.",
     "problem": "Across roughly 60 widget types and 250 actions, simplifying the toolbar could easily move complexity somewhere else. Object-level and text-level targeting were already confusing people.",
-    "ownership": "I built a local analysis tool for the control inventory, coded concept variants, shaped concepts for five customer sessions and wrote the synthesis. I then proposed toolbar structures for sticky notes, connectors, text, shapes and images, and built a text-properties experiment in the client.",
+    "ownership": "I built a local tool to analyse the toolbar controls and coded concept variants for five customer sessions. I partnered with the design lead on the interviews through Miro Feed Forward, our framework for quickly comparing A/B variants with real users. I synthesised what we learned and proposed toolbar structures for sticky notes, connectors, text, shapes and images, and built a text-properties experiment in the client.",
     "decisions": [
       [
         "Use the inventory to challenge assumptions",
@@ -496,8 +496,8 @@ Object.assign(portfolioCases, {
     }
   },
   "dealfront-ui": {
-    "title": "Dealfront UI",
-    "subtitle": "Two products. One shared interface and design system.",
+    "title": "Bringing two products together in Dealfront",
+    "subtitle": "Leadfeeder and Echobot had become one company. My job was to help make them feel like one product.",
     "role": "Product Designer",
     "intro": "Following the merger of Leadfeeder and Echobot, I worked on a shared UI, a new Figma design system and the core platform experience.",
     "problem": "Two existing products needed to become a coherent platform under one brand.",
@@ -507,60 +507,150 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/14ba810c-8fe5-4688-8415-f95d5fd232ae.png",
         "width": 1667,
         "height": 1000,
-        "caption": "Dealfront - SaaS platform design, screen 1",
+        "caption": "The Dealfront dashboard introduces the tools available across the platform.",
         "kind": "Project screen"
       },
       {
         "src": "assets/projects/archive/e2f322d0-b1bf-4e47-b3bc-634ccc0597e9.png",
         "width": 1697,
         "height": 967,
-        "caption": "Dealfront - SaaS platform design, screen 2",
+        "caption": "Search results, company profiles and notifications use patterns from the shared interface.",
         "kind": "Project screen"
       },
       {
         "src": "assets/projects/archive/0652b5a6-9b6a-4653-a2bb-8cc26ea17ba0.png",
         "width": 1667,
         "height": 1000,
-        "caption": "Dealfront - SaaS platform design, screen 3",
+        "caption": "The Web Visitors setup asks for a website and shows a preview of what the tool does.",
         "kind": "Project screen"
       },
       {
         "src": "assets/projects/archive/e1667129-6be2-4da6-b192-ce577b733487.png",
         "width": 1280,
         "height": 853,
-        "caption": "Dealfront - SaaS platform design, screen 4",
+        "caption": "A selection of Dealfront screens across the platform.",
         "kind": "Project screen"
       }
     ],
+    "story": {
+      "beats": [
+        {
+          "image": 0,
+          "title": "Give the merged platform a shared home",
+          "caption": "The dashboard gave people one place to discover Dealfront’s tools and decide where to start."
+        },
+        {
+          "image": 1,
+          "title": "Make familiar patterns work across tools",
+          "caption": "We used a shared Figma design system to bring consistency to search, company profiles and notifications across products that had evolved separately."
+        },
+        {
+          "image": 2,
+          "title": "Show what Web Visitors does during setup",
+          "caption": "Alongside the website form, a preview showed what users could do once their site was connected."
+        },
+        {
+          "image": 3,
+          "title": "Roll out the shared UI across both products",
+          "caption": "The rollout covered components from Leadfeeder and Echobot, bringing the new interface into day-to-day workflows."
+        }
+      ]
+    },
     "decisions": [],
     "outcome": "The new UI was rolled out across components originating from both Leadfeeder and Echobot."
   },
   "dealfront-integrations": {
     "title": "Dealfront Integrations",
-    "subtitle": "Connecting workflows within the merged platform.",
+    "subtitle": "Give website visits a place in the sales and marketing workflow.",
     "role": "Product Designer",
-    "intro": "Integrations was one of the feature areas I contributed to as part of the wider Dealfront platform work.",
-    "problem": "The merger required consistent experiences across features inherited from two products.",
-    "ownership": "I contributed to the Integrations experience alongside the shared design system, Web Visitors, Promote and dashboards.",
-    "images": [],
-    "decisions": []
+    "images": [
+      {
+        "src": "assets/projects/dealfront-integrations/catalog.png",
+        "width": 2024,
+        "height": 862,
+        "caption": "Account-level integration catalogue, with separate sections for CRM and marketing tools.",
+        "kind": "Integration catalogue"
+      },
+      {
+        "src": "assets/projects/dealfront-integrations/crm-setup.png",
+        "width": 1986,
+        "height": 898,
+        "caption": "Pipedrive setup example showing the permissions required and the choice to send website visits to the CRM.",
+        "kind": "CRM setup example"
+      }
+    ],
+    "story": {
+      "hook": "Web Visitors showed teams which companies were visiting their website. We brought in context from the tools they already used, so a visit could inform what they did next.",
+      "beats": [
+        {
+          "image": 0,
+          "title": "Find the tools your team already uses",
+          "caption": "The integration catalogue groups tools by purpose, so teams can find their CRM or email marketing platform in account settings."
+        },
+        {
+          "image": 1,
+          "title": "Choose what goes to the CRM",
+          "caption": "This Pipedrive example shows how setup explains the permissions needed and lets teams decide whether website visits should be sent to their CRM."
+        },
+        {
+          "title": "Start with the company",
+          "caption": "When a company appeared in Web Visitors, the visit was only part of the picture. We surfaced relevant information from connected tools alongside the company, where people were already deciding whether to follow up."
+        },
+        {
+          "title": "Connect the sales workflow",
+          "caption": "I worked on Salesforce, HubSpot and Zoho integrations. Bringing CRM context into Web Visitors helped teams see how a visit fit into an existing relationship and decide on a next step."
+        },
+        {
+          "title": "Connect campaigns and automation",
+          "link": {"label": "See the Dealfront integration on Mailchimp", "url": "https://mailchimp.com/integrations/dealfront/"},
+          "caption": "I also worked on Mailchimp, ActiveCampaign and Zapier. The email integrations helped teams connect website activity with campaign engagement, while Zapier gave them a way to pass visitor data into their own workflows."
+        }
+      ],
+      "result": "I helped design how integrations were managed in Dealfront and where their data appeared. By bringing relevant information into views like Web Visitors, we made it easier for teams to use that data in their existing sales and marketing workflows."
+    },
+    "links": [
+      {"label": "Watch CRM integration demo 1", "url": "https://youtu.be/2WZnLrfmLPg"},
+      {"label": "Watch CRM integration demo 2", "url": "https://youtu.be/uHXpyMiawEc"},
+      {"label": "Leadfeeder (formerly Dealfront)", "url": "https://www.leadfeeder.com/integrations/"}
+    ]
   },
   "revotv": {
     "title": "RevoTV",
-    "subtitle": "A TV interface designed for a remote, not a mouse.",
-    "role": "Product Designer",
+    "subtitle": "Designing a TV interface around the buttons on the remote.",
+    "role": "UX/UI Design Lead",
     "intro": "A complete UX system for a TVBox platform, shaped around remote-control navigation.",
-    "problem": "TV interfaces have navigation patterns and technical constraints that differ from desktop and mobile products.",
-    "ownership": "I worked on user research, flow mapping and the UX system, accounting for the constraints of the TV platform.",
+    "problem": "On a TV, every action starts with the remote. I had to think through how people would move between options, select one and get back to where they started.",
+    "ownership": "I led the end-to-end UX and UI design for RevoTV, from user research and navigation flows to interactive prototypes and high-fidelity screens. I ran usability tests with a customer support representative, worked closely with engineering on the TVBox constraints and iterated the designs based on feedback.",
     "images": [
       {
         "src": "assets/projects/archive/d44af5ce-d569-43f9-915c-bbc06c12e323.png",
         "width": 1920,
         "height": 1327,
-        "caption": "RevoTV - TvBox Platform",
-        "kind": "Project screen"
+        "caption": "The RevoTV programme guide, shown on a television.",
+        "kind": "Programme guide"
+      },
+      {
+        "src": "assets/projects/revotv/remote-navigation-flows.png",
+        "width": 2048,
+        "height": 1365,
+        "caption": "Flow maps showing navigation paths and actions assigned to the coloured buttons on the remote.",
+        "kind": "Design process"
       }
     ],
+    "story": {
+      "beats": [
+        {
+          "image": 0,
+          "title": "Make the programme guide work from the sofa",
+          "caption": "The guide brings the channel list, schedule and programme details into one view. An on-screen legend shows what the coloured buttons on the remote do."
+        },
+        {
+          "image": 1,
+          "title": "Map what happens after each button press",
+          "caption": "I mapped how people could move through the interface and how remote shortcuts behaved in different parts of the TVBox. Those flows helped me design within the platform’s constraints."
+        }
+      ]
+    },
     "decisions": []
   },
   "tomtom": {
@@ -587,20 +677,124 @@ Object.assign(portfolioCases, {
   },
   "uol": {
     "title": "University of Lodz",
-    "subtitle": "One university, thirteen departments, a connected experience.",
+    "subtitle": "One university, thirteen departments and more than one way in.",
     "role": "UX Lead",
-    "intro": "A multi-portal system covering the main university website and thirteen department sites.",
-    "problem": "Create a coherent experience across a large university’s main and departmental websites.",
-    "ownership": "I led UX design around the values of inspiration, openness to the world and support.",
+    "intro": "I joined Inovatica as UX Lead in 2018, after the business requirements for the new University of Lodz multiportal had been agreed. The university needed a central website and a consistent structure for thirteen department sites.",
+    "problem": "Students, staff and prospective applicants came to the site with different questions. The portal had to help each group find relevant information while giving departments room to publish content that was still being developed.",
+    "ownership": "I led UX design and designed the information architecture and interactions, taking the work from research through wireframes, prototyping and testing. I facilitated workshops with the university team and worked with Inovatica’s designers and developers to carry the navigation into the build. Directors, a Warsaw-based advertising agency, developed the visuals and design language.",
     "images": [
       {
         "src": "assets/projects/archive/f6018a9e-2ab2-4f3a-9eef-d8b6941533b7.png",
         "width": 1920,
         "height": 1055,
-        "caption": "University of Lodz - Multiportal, screen 1",
-        "kind": "Project screen"
+        "caption": "The homepage offers dedicated entry points for applicants, students, doctoral students, employees and graduates.",
+        "kind": "Homepage"
+      },
+      {
+        "src": "assets/projects/archive/e1699d74-a0c7-413a-8cc1-4b58535b1baa.png",
+        "width": 1920,
+        "height": 1064,
+        "caption": "The University menu groups site-wide information and shows current news alongside the navigation.",
+        "kind": "Navigation"
+      },
+      {
+        "src": "assets/projects/archive/688616d3-03b4-4efd-9c69-ab8013fca71a.png",
+        "width": 1920,
+        "height": 1061,
+        "caption": "A homepage feature introduces UNIC, the European university alliance for post-industrial cities.",
+        "kind": "International collaboration"
+      },
+      {
+        "src": "assets/projects/archive/2e34a4fc-5f95-46bd-9b52-381b61d6af20.png",
+        "width": 1920,
+        "height": 1056,
+        "caption": "The English-language study offer highlights master’s programmes and links to the full listing.",
+        "kind": "Study offer"
+      },
+      {
+        "src": "assets/projects/uol/UL_competitive_analysis.png",
+        "width": 1980,
+        "height": 1300,
+        "caption": "A comparison of university websites that informed the discovery work.",
+        "kind": "Competitive analysis"
+      },
+      {
+        "src": "assets/projects/uol/UL_use_cases.png",
+        "width": 1980,
+        "height": 1300,
+        "caption": "A spreadsheet mapping what different university audiences needed to do on the portal.",
+        "kind": "User flows"
+      },
+      {
+        "src": "assets/projects/uol/workshop-1.jpg",
+        "width": 1350,
+        "height": 1800,
+        "caption": "A paper layout and sticky notes from the navigation workshop.",
+        "kind": "Workshop"
+      },
+      {
+        "src": "assets/projects/uol/workshop-3.jpg",
+        "width": 1350,
+        "height": 1800,
+        "caption": "A workshop board grouping university menu content into categories.",
+        "kind": "Workshop"
+      },
+      {
+        "src": "assets/projects/uol/navigation-poster.jpg",
+        "width": 1440,
+        "height": 806,
+        "caption": "A walkthrough of the proposed navigation for the multiportal.",
+        "kind": "Prototype recording",
+        "video": "assets/projects/uol/navigation-prototype.mp4"
+      },
+      {
+        "src": "assets/projects/uol/ul_wire3.png",
+        "width": 2938,
+        "height": 2168,
+        "caption": "A wireframe exploring the homepage layout.",
+        "kind": "Wireframe"
+      },
+      {
+        "src": "assets/projects/uol/ul_wireframe1.png",
+        "width": 2938,
+        "height": 2168,
+        "caption": "A wireframe exploring a content page and its local navigation.",
+        "kind": "Wireframe"
+      },
+      {
+        "src": "assets/projects/uol/ul_mockups2048.png",
+        "width": 2048,
+        "height": 853,
+        "caption": "Three multiportal views showing the visuals and design language developed by Directors.",
+        "kind": "High-fidelity mockups"
       }
     ],
+    "story": {
+      "hook": "How do you give thirteen departments a shared website structure when students, staff and applicants all come looking for different things?",
+      "beats": [
+        {
+          "image": 5,
+          "title": "Find out what people came to do",
+          "caption": "I mapped audiences and their tasks, then worked with the university team on surveys and interviews. Doctoral students brought a valuable dual perspective because they used the portal as both students and staff."
+        },
+        {
+          "image": 6,
+          "title": "Give people two ways into the portal",
+          "caption": "In workshops, we designed navigation that let people start from their role or from a department. The portal then surfaced relevant content, with a way back to the starting point and the rest of the site still available through the menu."
+        },
+        {
+          "image": 8,
+          "title": "Put the navigation in people’s hands",
+          "caption": "We turned the wireframes into a clickable Adobe XD prototype. I tested it with the Inovatica team and university stakeholders, compared variants where we had open questions and kept doctoral students involved as we refined the flows."
+        },
+        {
+          "image": 11,
+          "title": "Build a shared home for the university",
+          "caption": "I worked with developers as the visual design went into production, filling gaps in the designs and refining interactions as the site took shape."
+        }
+      ],
+      "result": "The main university site went live in March 2021. The department sites were still preparing their content at that point."
+    },
     "decisions": [],
     "link": {
       "url": "https://www.uni.lodz.pl/en/",
@@ -799,9 +993,8 @@ Object.assign(portfolioCases, {
     "link": {
       "url": "https://serwer2033482.home.pl/dadgame/",
       "label": "Play Dad Game",
+      "placement": "outcome",
       "showArrow": false
     }
   }
 });
-
-portfolioCases.uol.images = [{"src": "assets/projects/archive/f6018a9e-2ab2-4f3a-9eef-d8b6941533b7.png", "width": 1920, "height": 1055, "caption": "University of Lodz - Multiportal \u2014 screen 1", "kind": "Website design"}, {"src": "assets/projects/archive/e1699d74-a0c7-413a-8cc1-4b58535b1baa.png", "width": 1920, "height": 1064, "caption": "University of Lodz - Multiportal \u2014 screen 2", "kind": "Website design"}, {"src": "assets/projects/archive/688616d3-03b4-4efd-9c69-ab8013fca71a.png", "width": 1920, "height": 1061, "caption": "University of Lodz - Multiportal \u2014 screen 3", "kind": "Website design"}, {"src": "assets/projects/archive/2e34a4fc-5f95-46bd-9b52-381b61d6af20.png", "width": 1920, "height": 1056, "caption": "University of Lodz - Multiportal \u2014 screen 4", "kind": "Website design"}];

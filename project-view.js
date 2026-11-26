@@ -24,9 +24,12 @@ function storyFor(c){
 }
 function renderBeat(id,c,beat,i){
  const e=escapeHTML,im=c.images[beat.image];
- if(im.video)return `<li class="story-beat"><div class="beat-text"><span class="beat-number">${String(i+1).padStart(2,'0')}</span><h3>${e(beat.title)}</h3>${beat.caption?`<p>${e(beat.caption)}</p>`:''}</div><div class="recording-wrap"><video class="project-recording" autoplay muted loop playsinline preload="metadata" poster="${e(im.src)}" aria-label="${e(im.caption)}"><source src="${e(im.video)}" type="video/mp4"><a href="${e(im.video)}">Watch recording</a></video><button class="recording-toggle" type="button" aria-label="Pause animation"><span aria-hidden="true">Ⅱ</span></button></div></li>`;
+ const link=beat.link;
+ const heading=`<div class="beat-text"><span class="beat-number">${String(i+1).padStart(2,'0')}</span><h3>${e(beat.title)}</h3>${beat.caption?`<p>${e(beat.caption)}</p>`:''}${link?`<p><a class="text-link case-external" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)}<span class="external-link-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></a></p>`:''}</div>`;
+ if(!im)return `<li class="story-beat">${heading}</li>`;
+ if(im.video)return `<li class="story-beat">${heading}<div class="recording-wrap"><video class="project-recording" autoplay muted loop playsinline preload="metadata" poster="${e(im.src)}" aria-label="${e(im.caption)}"><source src="${e(im.video)}" type="video/mp4"><a href="${e(im.video)}">Watch recording</a></video><button class="recording-toggle" type="button" aria-label="Pause animation"><span aria-hidden="true">Ⅱ</span></button></div></li>`;
 
- return `<li class="story-beat"><div class="beat-text"><span class="beat-number">${String(i+1).padStart(2,'0')}</span><h3>${e(beat.title)}</h3>${beat.caption?`<p>${e(beat.caption)}</p>`:''}</div><button class="screen-button" type="button" data-case="${id}" data-screen="${beat.image}" aria-label="Enlarge screen: ${e(im.caption)}"><span class="beat-frame" style="${screenFrameStyle(im)}">${id==='tax-calculations'?renderTaxMockup(im, im.caption):`<img src="${im.src}" width="${im.width}" height="${im.height}" alt="${e(im.caption)}" loading="lazy" decoding="async">`}</span><span class="screen-zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 21l-5-5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0"/></svg></span></button></li>`;
+ return `<li class="story-beat">${heading}<button class="screen-button" type="button" data-case="${id}" data-screen="${beat.image}" aria-label="Enlarge screen: ${e(im.caption)}"><span class="beat-frame" style="${screenFrameStyle(im)}">${id==='tax-calculations'?renderTaxMockup(im, im.caption):`<img${id==='dealfront-ui'&&beat.image===0?' class="dealfront-blue"':''} src="${im.src}" width="${im.width}" height="${im.height}" alt="${e(im.caption)}" loading="lazy" decoding="async">`}</span></button></li>`;
 }
 function renderDetails(c){
  const e=escapeHTML;
@@ -40,15 +43,18 @@ function renderDetails(c){
 }
 function renderCase(id){
  const c=portfolioCases[id],e=escapeHTML,s=storyFor(c);
+ const links=c.links||(c.link?[c.link]:[]);
+ const outcomeLink=s.result&&links.find(link=>link.placement==='outcome');
+ const renderLink=link=>`<a class="text-link case-external${link.placement==='outcome'?' story-outcome-cta':''}" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)}${link.showArrow === false ? '' : '<span class="external-link-icon" aria-hidden="true"></span>'}<span class="sr-only"> (opens in a new tab)</span></a>`;
  const facts=[['Role',c.role],['When',c.period],['Status',c.statusLines?c.statusLines.join(' · '):c.status]].filter(f=>f[1]);
  return `<div class="case-study visual-story">
  <p class="story-hook">${e(s.hook)}</p>
  <dl class="story-facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
  ${s.journey.length?`<section class="story-journey" aria-label="How it grew"><h2>How it grew</h2><ol>${s.journey.map(([label,note])=>`<li><strong>${e(label)}</strong><span>${e(note)}</span></li>`).join('')}</ol></section>`:''}
  ${s.beats.length?`<ol class="story-beats">${s.beats.map((b,i)=>renderBeat(id,c,b,i)).join('')}</ol>`:'<p class="case-note">Screens for this story are on their way.</p>'}
- ${s.result||s.lesson||c.signal?`<div class="story-outcome">${c.signal?`<div class="story-signal"><strong>${e(c.signal.value)}</strong><span>${e(c.signal.label)}</span></div>`:''}${s.result?`<div><h4>Where it landed</h4><p>${e(s.result)}</p></div>`:''}${s.lesson?`<div><h4>What I took from it</h4><p>${e(s.lesson)}</p></div>`:''}</div>`:''}
+ ${s.result||s.lesson||c.signal?`<div class="story-outcome${outcomeLink?' has-cta':''}">${c.signal?`<div class="story-signal"><strong>${e(c.signal.value)}</strong><span>${e(c.signal.label)}</span></div>`:''}${s.result?`<div><h4>Where it landed</h4><p>${e(s.result)}</p></div>`:''}${s.lesson?`<div><h4>What I took from it</h4><p>${e(s.lesson)}</p></div>`:''}${outcomeLink?renderLink(outcomeLink):''}</div>`:''}
  ${c.quote?`<blockquote class="work-quote">${c.quote.label?`<div class="eyebrow quote-label">${e(c.quote.label)}</div>`:''}<p>“${e(c.quote.text)}”</p><footer><strong>${e(c.quote.person)}</strong>${c.quote.role?`<span>${e(c.quote.role)}</span>`:''}${c.quote.context?`<small>${e(c.quote.context)}</small>`:''}</footer></blockquote>`:''}
- ${c.link?`<a class="text-link case-external" href="${e(c.link.url)}" target="_blank" rel="noopener noreferrer">${e(c.link.label)}${c.link.showArrow === false ? '' : '<span class="external-link-icon" aria-hidden="true"></span>'}<span class="sr-only"> (opens in a new tab)</span></a>`:''}
+ ${links.filter(link=>link!==outcomeLink).map(renderLink).join('')}
  ${c.intro||c.problem?renderDetails(c):''}
  </div>`;
 }
@@ -63,7 +69,6 @@ document.addEventListener('DOMContentLoaded',()=>{
  zoom.type='button';
  zoom.className='viewer-zoom';
  zoom.setAttribute('aria-describedby','viewer-zoom-hint');
- zoom.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5m-10.5-8v-5m-2.5 2.5h5"/></svg>';
  screenFrame.append(zoom);
  const hint=document.createElement('p');
  hint.id='viewer-zoom-hint';
@@ -140,6 +145,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   screenFrame.querySelector('.tax-mockup')?.remove();
   const taxMockup=activeCase==='tax-calculations';
   screenFrame.classList.toggle('has-tax-mockup',taxMockup);
+  img.classList.toggle('dealfront-blue',activeCase==='dealfront-ui'&&index===0);
   if(taxMockup){
    img.hidden=true;
    screenFrame.insertAdjacentHTML('beforeend',renderTaxMockup(im,im.caption));

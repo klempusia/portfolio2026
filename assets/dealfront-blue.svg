@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <filter id="violet-to-blue" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      3 -7 4 0 0" result="violet"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      .9 .9 0 0 -.9" result="light"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      64 -64 0 0 0" result="redOverGreen"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="
+      0 0 0 0 0
+      0 0 0 0 0
+      0 0 0 0 0
+      -48 0 48 0 0" result="blueOverRed"/>
+    <feComposite in="violet" in2="redOverGreen" operator="in" result="purple"/>
+    <feComposite in="purple" in2="blueOverRed" operator="in" result="coolPurple"/>
+    <feComposite in="coolPurple" in2="light" operator="in" result="pastel"/>
+    <feComponentTransfer in="pastel" result="mask">
+      <feFuncA type="linear" slope="6" intercept="-.12"/>
+    </feComponentTransfer>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="
+      .97 0 0 0 0
+      -1 1 1 0 0
+      -.35 0 1.35 0 0
+      0 0 0 1 0" result="blue"/>
+    <feComposite in="blue" in2="mask" operator="in" result="tinted"/>
+    <feComposite in="tinted" in2="SourceGraphic" operator="over"/>
+  </filter>
+</svg>
