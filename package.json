@@ -1,1 +1,11 @@
-{"name":"anna-portfolio-2026","version":"0.1.0","private":true,"type":"module","scripts":{"dev":"node server.js","start":"node server.js","check":"node --check app.js && node --check server.js"}}
+{
+  "name": "anna-portfolio-2026",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "check": "node --check app.js && node --check content-motion.js && node --check project-content.js && node --check project-view.js && node --check projects.js && node --check project-page.js && node --check server.js"
+  }
+}

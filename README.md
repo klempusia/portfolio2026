@@ -60,3 +60,7 @@ A floorball (salibandy) stick, about half the shelf tall, leans against the righ
 A warm neon “Work” sign on the wall above the shelf (`.neon`) links to the work section; its glow strengthens on hover.
 
 The sculpture now stands on the top shelf and the camera (the Picstories link) on the second shelf; the side table is empty, waiting for an 80s phone. The neon sits behind the shelf-top box and plant (`assets/shelf-top-front.png` is drawn above it).
+
+## Contact delivery
+
+Set `RESEND_API_KEY` and `CONTACT_FROM` in the Node server environment, then restart it. Use a sender on a Resend-verified domain. For a public HTTPS deployment behind a proxy, set `CONTACT_ORIGIN` to the public origin and route `/api/contact` to the Node server. The in-memory spam limit uses the connection address, so visitors behind the same proxy share the limit.

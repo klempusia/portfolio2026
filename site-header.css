@@ -1,0 +1,11 @@
+/* Shared navigation, independent of each page's content frame. */
+body > header.site-header{width:var(--studio-frame, calc(100% - 48px));max-width:none;margin:0 auto;padding:18px 0;display:flex;align-items:center;gap:18px;flex-wrap:nowrap;min-height:84px}
+body > header.site-header .signature{font:bold italic 48px/1 Georgia,serif;letter-spacing:-7px;flex-shrink:0}
+body > header.site-header .identity{font-size:11px;letter-spacing:1.8px;font-weight:600;line-height:1.5}
+body > header.site-header .identity span{display:block;font-size:8px;letter-spacing:1.3px;font-weight:400;margin-top:7px}
+body > header.site-header nav{margin-left:auto;display:flex;gap:32px;font-size:14px;line-height:1.5;flex-wrap:nowrap;align-items:center}
+body > header.site-header nav a{white-space:nowrap;border:0;padding:8px 0;color:var(--ink);font-weight:400}
+body > header.site-header nav a:hover,body > header.site-header nav a[aria-current]{color:var(--green)}
+@media(max-width:1000px){body > header.site-header .identity{display:none}}
+@media(max-width:600px){body > header.site-header{gap:12px;min-height:76px}body > header.site-header .signature{font-size:38px}body > header.site-header nav{font-size:12px;gap:16px}}
+@media(max-width:380px){body > header.site-header nav{gap:10px;font-size:11px}}

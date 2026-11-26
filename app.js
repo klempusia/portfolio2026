@@ -1,21 +1,142 @@
-const soon='Case study coming soon.';
-const projects=[
-{group:'miro',id:'knowledge',title:'Knowledge Integrations',subtitle:'Company knowledge, right where the thinking happens.',tags:'AI EXPERIENCE · PRODUCT STRATEGY',a:'Knowledge',b:'Canvas',challenge:'Bring organizational knowledge from more than 100 source systems into a collaborative canvas, without breaking the flow of work.',approach:'A conversational interface and contextual knowledge access inside Miro. Research and iterative testing helped shape the experience around real customer workflows.'},
-{group:'miro',id:'brand-center',title:'Brand Center',subtitle:'Keeping every board on brand.',tags:'ENTERPRISE · DESIGN SYSTEMS',challenge:'Help companies keep their boards consistent with their brand.',approach:soon},
-{group:'miro',id:'curated-templates',title:'Curated Templates',subtitle:'The right starting point, picked by your company.',tags:'ENTERPRISE · CONTENT',challenge:'Help admins share company templates that teams can find and trust.',approach:soon},
-{group:'miro',id:'miro-other',title:'Others',subtitle:'Shortcuts, toolbars and integrations.',tags:'INTERACTION · INTEGRATIONS',challenge:'Smaller projects and contributions across the canvas and its integrations.',approach:'Including action shortcuts and contextual toolbar improvements, refined through user research and iterative testing.'},
-{group:'before',id:'uizard',title:'Figma to Uizard',subtitle:'A bridge between design systems and new ideas.',tags:'DESIGN TOOLS · WORKFLOWS',a:'Figma',b:'Uizard',challenge:'Help people build interactive Uizard prototypes using their existing Figma design systems.',approach:'A plugin that converts Figma components into native Uizard elements. Research and testing informed the handoff between the two tools.'},
-{group:'before',id:'dealfront-ui',title:'Dealfront UI',subtitle:'One platform. A shared language.',tags:'SAAS · DESIGN SYSTEMS',a:'Products',b:'Platform',challenge:'After a merger, bring two products together under one brand and rethink the design system and key features.',approach:'Work on the Figma design system, Web Visitors, Promote and dashboards, in collaboration with teams and stakeholders.'},
-{group:'before',id:'dealfront-integrations',title:'Integrations',subtitle:'Connecting Dealfront with the tools teams already use.',tags:'SAAS · INTEGRATIONS',challenge:'Connect Dealfront data with the other tools in a sales team’s day.',approach:soon},
-{group:'before',id:'tomtom',title:'TomTom',subtitle:'Travel and traffic information, made easier to navigate.',tags:'MOBILITY',challenge:'Travel and traffic information, made easier to navigate.',approach:soon},
-{group:'before',id:'revotv',title:'RevoTV',subtitle:'A TV experience designed around the remote control.',tags:'TV · INTERACTION',challenge:'A TVBox experience designed around the constraints of a remote control.',approach:soon},
-{group:'before',id:'uol',title:'University of Lodz',subtitle:'One university, 13 department sites, one experience.',tags:'WEB · INFORMATION ARCHITECTURE',challenge:'One coherent experience across a university and 13 department sites.',approach:soon},
-{group:'side',id:'dad-game',title:'Dad Game',subtitle:'A side project.',tags:'SIDE PROJECT',challenge:soon,approach:soon},
-{group:'side',id:'sisu-camp',title:'Sisu Camp',subtitle:'A side project.',tags:'SIDE PROJECT',challenge:soon,approach:soon}
-];
-const groups=[['miro','At Miro'],['before','Before Miro'],['side','Outside the brief']];
-const projectHTML=(p,i)=>`<details class="project" name="projects" id="${p.id}"><summary><span class="number">${String(i+1).padStart(2,'0')}</span><div><h3>${p.title}</h3><span class="subtitle">${p.subtitle}</span></div><span class="tags">${p.tags}</span><span class="plus" aria-hidden="true">+</span></summary><div class="project-body"><div class="project-visual"${p.a?' aria-label="Concept diagram, not a product screenshot"':''}>${p.a?`<div class="diagram"><div>${p.a}<small>THE CONTEXT</small></div><span>→</span><div>${p.b}<small>THE CONNECTION</small></div></div>`:''}<div><h4>THE CHALLENGE</h4><p>${p.challenge}</p><h4>MY CONTRIBUTION</h4><p>${p.approach}</p></div></div></details>`;
-document.querySelector('#project-list').innerHTML=groups.map(([g,label])=>`<h3 class="project-group">${label}</h3>`+projects.map((p,i)=>[p,i]).filter(([p])=>p.group===g).map(([p,i])=>projectHTML(p,i)).join('')).join('');
+const projectSummaries={
+ 'knowledge':'Bring company knowledge into the flow of work.',
+ 'brand-center':'Make every Miro board feel like your brand',
+ 'curated-templates':'Give teams a better starting point.',
+ 'miro-other':'Make everyday work on the canvas flow.',
+ 'uizard':'Turn Figma components into interactive prototypes.',
+ 'dealfront-ui':'Bring two products into one shared experience.',
+ 'dealfront-integrations':'Connect sales data to everyday tools.',
+ 'dad-game':'A Father’s Day adventure, made with my kids.',
+ 'sisu-camp':'Make learning together part of the working day.'
+};
+const projectHTML=p=>{
+ const c=portfolioCases[p.id];
+ const title=c?.title||(p.id==='miro-other'?'More at Miro':p.title);
+ const image=c?.cover||c?.images?.[0]||(p.id==='miro-other'?portfolioCases[moreCaseIds[0]].images[0]:null);
+ const preview=p.id==='tax-calculations'&&image?renderTaxMockup(image):image?`<img class="project-preview" src="${escapeHTML(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async">`:'<span class="project-preview project-preview-empty" aria-hidden="true"></span>';
+ return `<article class="project" id="${p.id}"><a class="project-tile" href="${projectURL(p.id)}" aria-label="${escapeHTML(title)}"><div class="project-visual">${preview}</div><div class="mini-project-footer"><span class="carousel-title" aria-hidden="true">${escapeHTML(title)}</span></div></a></article>`;
+};
+document.querySelector('#project-list').innerHTML='<div class="featured-stack">'+featuredWork.map(([id,title],index)=>{
+ const image=portfolioCases[id].images[0];
+ const visual=id==='brand-center'?`<img src="assets/projects/brand/brand-themes-hero.png" width="2942" height="1893" alt="" decoding="async">`:`<img src="${escapeHTML(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async">`;
+
+ return `<article class="featured-work project" id="${id}" data-feature="${index}"><div class="featured-link"><button type="button" class="featured-art" data-case="${id}" data-screen="0"${id==='brand-center'?' data-brand-cover':''} aria-label="Enlarge ${title} preview">${visual}</button><div class="featured-heading"><span class="featured-number">0${index+1}</span><h3>${id==='brand-center'?projectSummaries[id]:title}</h3><a class="featured-open project-tile" href="${projectURL(id)}" aria-label="Read full story: ${title}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><span class="story-label" aria-hidden="true">Read full story</span></a></div><p class="featured-description">${id==='brand-center'?title:projectSummaries[id]}</p></div></article>`;
+}).join('')+`</div><section class="more-work" aria-labelledby="more-title"><div class="more-heading"><span class="featured-number">04</span><h2 id="more-title">More projects</h2></div><div class="project-rail"><div class="project-track" id="more-projects" tabindex="0" role="region" aria-label="More projects, use left and right arrow keys to browse">${moreProjects.map(projectHTML).join('')}</div><button class="rail-arrow rail-prev" type="button" aria-label="Previous projects" aria-controls="more-projects">‹</button><button class="rail-arrow rail-next" type="button" aria-label="Next projects" aria-controls="more-projects">›</button></div></section>`;
+{
+ const rail = document.querySelector('.more-work .project-rail');
+ const track = rail.querySelector('.project-track');
+ const cards = [...track.querySelectorAll('.project')];
+ const links = cards.map(card => card.querySelector('a'));
+ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+ const wrap = value => ((value % cards.length) + cards.length) % cards.length;
+ let target = 0;
+ let position = 0;
+ let frame = 0;
+ let drag;
+ let suppressClick = false;
+ let wheelDistance = 0;
+ let lastWheelTime = -Infinity;
+
+ function render() {
+  const spacing = Math.min(200, track.clientWidth * .248);
+  cards.forEach((card, index) => {
+   const distance = wrap(index - position + cards.length / 2) - cards.length / 2;
+   const depth = Math.abs(distance);
+   const x = Math.sign(distance) * spacing * (depth <= 1 ? depth : 1 + (depth - 1) * .67);
+   card.style.setProperty('--carousel-x', `${x}px`);
+   card.style.setProperty('--carousel-scale', Math.max(.47, 1 - depth * .21));
+   card.style.setProperty('--carousel-opacity', Math.max(0, Math.min(1, 3 - depth)));
+   card.style.zIndex = Math.round(100 - depth * 20);
+   const visible = depth < 2.7;
+   card.inert = !visible;
+   card.classList.toggle('is-centered', index === wrap(Math.round(position)));
+   links[index].tabIndex = index === wrap(target) ? 0 : -1;
+  });
+ }
+ function animate() {
+  frame = 0;
+  position += (target - position) * .16;
+  if (reduced.matches || Math.abs(target - position) < .002) position = target;
+  render();
+  if (position !== target) frame = requestAnimationFrame(animate);
+ }
+ function select(index) {
+  if (frame) cancelAnimationFrame(frame);
+  target = index;
+  animate();
+ }
+ rail.querySelector('.rail-prev').addEventListener('click', () => select(target - 1));
+ rail.querySelector('.rail-next').addEventListener('click', () => select(target + 1));
+ track.addEventListener('keydown', event => {
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  track.focus({preventScroll:true});
+  select(target + (event.key === 'ArrowRight' ? 1 : -1));
+ });
+ track.addEventListener('click', event => {
+  if (suppressClick) {
+   suppressClick = false;
+   event.preventDefault();
+   return;
+  }
+  const index = links.indexOf(event.target.closest('a'));
+  if (index < 0 || index === wrap(target)) return;
+  event.preventDefault();
+  const distance = wrap(index - target + cards.length / 2) - cards.length / 2;
+  select(target + distance);
+ });
+ track.addEventListener('wheel', event => {
+  if (event.ctrlKey || drag || !event.cancelable) return;
+  const delta = event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX;
+  if (!delta || (!event.shiftKey && Math.abs(delta) <= Math.abs(event.deltaY))) return;
+  event.preventDefault();
+  if (event.timeStamp - lastWheelTime > 160 || Math.sign(delta) !== Math.sign(wheelDistance)) wheelDistance = 0;
+  lastWheelTime = event.timeStamp;
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
+  wheelDistance += delta * unit;
+  if (Math.abs(wheelDistance) < 48) return;
+  select(target + Math.sign(wheelDistance));
+  wheelDistance = 0;
+ }, {passive:false});
+ track.addEventListener('dragstart', event => event.preventDefault());
+ track.addEventListener('pointerdown', event => {
+  if (!event.isPrimary || event.button !== 0) return;
+  suppressClick = false;
+  drag = {id:event.pointerId, x:event.clientX, y:event.clientY, start:position, moved:false};
+ });
+ window.addEventListener('pointermove', event => {
+  if (drag?.id !== event.pointerId) return;
+  const dx = event.clientX - drag.x;
+  if (!drag.moved) {
+   if (Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(event.clientY - drag.y)) return;
+   drag.moved = true;
+   if (frame) cancelAnimationFrame(frame);
+   frame = 0;
+   drag.start = position;
+   track.setPointerCapture(event.pointerId);
+  }
+  position = drag.start - dx / Math.min(200, track.clientWidth * .248);
+  render();
+ });
+ function finishDrag(event) {
+  if (drag?.id !== event.pointerId) return;
+  if (drag.moved) {
+   suppressClick = event.type === 'pointerup';
+   const change = position - drag.start;
+   const start = Math.round(drag.start);
+   const end = Math.round(position);
+   select(event.type === 'pointerup' && start === end && Math.abs(change) >= .12
+    ? start + Math.sign(change)
+    : end);
+  }
+  drag = null;
+ }
+ window.addEventListener('pointerup', finishDrag);
+ window.addEventListener('pointercancel', finishDrag);
+ track.addEventListener('lostpointercapture', finishDrag);
+ new ResizeObserver(render).observe(track);
+ render();
+}
 const shelf=[[136,130,[[1042,56],[1099,39],[1150,55],[1210,61]]],[304,133,[[1042,52],[1093,50],[1142,55],[1197,48]]],[472,130,[[1042,50],[1092,51]]],[636,132,[[1042,47],[1088,58]]]];
 const shelfIds=[['knowledge','brand-center','curated-templates','miro-other'],['uizard','dealfront-ui','dealfront-integrations','tomtom'],['revotv','uol'],['dad-game','sisu-camp']];
 const lightCovers=new Set(['brand-center','dealfront-ui','dad-game']);
@@ -44,10 +165,10 @@ const plainName=b=>{const lines=[b.title],s=LETTER/marks.namesXh,pitch=LETTER*1.
  return`<g transform="translate(${cx} ${cy}) rotate(-90)" fill="${b.ink}" opacity="${b.ink==='#1b1d1b'?.9:1}">${inner}</g>`;};
 // Like library shelf tags: every binder's label sits on its top edge, nudged right, at the same tilt.
 const bookLabel=b=>`translate(${b.x+b.w/2+18-177} ${b.y-30}) rotate(-6 177 23)`;
-document.querySelector('#books').innerHTML=shelfBooks.map((b,i)=>`<a href="#${b.id}" class="studio-hit book" aria-label="Explore ${b.title}" style="--ox:${b.x+b.w/2}px;--oy:${b.y+b.h}px"><rect class="hit-area book-art" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="2"/><g class="book-logo" pointer-events="none">${b.logo?logos[b.logo](b):plainName(b)}</g><g class="scene-label" transform="${bookLabel(b)}"><rect width="355" height="40" rx="4"/><text x="177" y="26">${b.title}</text></g></a>`).join('');
+document.querySelector('#books').innerHTML=shelfBooks.map((b,i)=>`<a href="${projectURL(b.id)}" class="studio-hit book" aria-label="Explore ${b.title}" style="--ox:${b.x+b.w/2}px;--oy:${b.y+b.h}px"><rect class="hit-area book-art" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="2"/><g class="book-logo" pointer-events="none">${b.logo?logos[b.logo](b):plainName(b)}</g><g class="scene-label" transform="${bookLabel(b)}"><rect width="355" height="40" rx="4"/><text x="177" y="26">${b.title}</text></g></a>`).join('');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let scrollFrame;
-document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(!link)return;const target=document.getElementById(link.getAttribute('href').slice(1));if(!target)return;e.preventDefault();if(target.tagName==='DETAILS')target.open=true;history.replaceState(null,'',link.getAttribute('href'));cancelAnimationFrame(scrollFrame);const start=scrollY;const end=target.getBoundingClientRect().top+start-30;const duration=reduced.matches?0:380;const time=performance.now();function step(now){const progress=duration?Math.min(1,(now-time)/duration):1;scrollTo(0,start+(end-start)*(1-Math.pow(1-progress,3)));if(progress<1)scrollFrame=requestAnimationFrame(step);else{const focus=target.querySelector('summary')||target;if(!focus.hasAttribute('tabindex'))focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}}scrollFrame=requestAnimationFrame(step);});
+document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(!link)return;const target=document.getElementById(link.getAttribute('href').slice(1));if(!target)return;e.preventDefault();if(target.tagName==='DETAILS'){let d=target;while(d){d.open=true;d=d.parentElement?.closest('details');}}history.replaceState(null,'',link.getAttribute('href'));cancelAnimationFrame(scrollFrame);const start=scrollY;const end=target.getBoundingClientRect().top+start-30;const duration=reduced.matches?0:380;const time=performance.now();function step(now){const progress=duration?Math.min(1,(now-time)/duration):1;scrollTo(0,start+(end-start)*(1-Math.pow(1-progress,3)));if(progress<1)scrollFrame=requestAnimationFrame(step);else{const focus=target.querySelector('summary')||target;if(!focus.hasAttribute('tabindex'))focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}}scrollFrame=requestAnimationFrame(step);});
 ['wheel','touchstart'].forEach(type=>addEventListener(type,()=>cancelAnimationFrame(scrollFrame),{passive:true}));
 const cat=document.querySelector('#cat');const sound=document.querySelector('#sound');let soundOn=false,audio,catTimer;
 sound.addEventListener('click',()=>{soundOn=!soundOn;sound.setAttribute('aria-pressed',String(soundOn));sound.innerHTML=`Sound ${soundOn?'on':'off'} <span>♪</span>`;});
@@ -67,7 +188,7 @@ function sendHearts(){
 }
 function pet(){sendHearts();clearTimeout(catTimer);cat.classList.add('petted');cat.setAttribute('aria-pressed','true');document.querySelector('#announcement').textContent='A happy cat. Purr…';purr();catTimer=setTimeout(()=>{cat.classList.remove('petted');cat.setAttribute('aria-pressed','false');},2600);}
 cat.addEventListener('click',pet);cat.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet();}});
-const hashTarget=document.getElementById(location.hash.slice(1));if(hashTarget?.tagName==='DETAILS')hashTarget.open=true;
+
 
 // Fade the room, then restore the hovered object's pixels through its contour.
 // The source is shared with the background: no moving crops or duplicate downloads.
@@ -96,5 +217,117 @@ document.fonts.ready.then(()=>room.querySelectorAll('.scene-label').forEach(labe
 // Keyboard focus keeps its contour; a mouse or touch press never shows it.
 room.addEventListener('pointerdown',()=>room.classList.add('pointer-input'));
 addEventListener('keydown',e=>{if(e.key==='Tab')room.classList.remove('pointer-input');});
-// Only one project open at a time (also for browsers without <details name>).
-document.querySelector('#project-list').addEventListener('toggle',e=>{if(!e.target.open)return;document.querySelectorAll('#project-list details[open]').forEach(d=>{if(d!==e.target)d.open=false;});},true);
+
+const recognition=document.querySelector('.recognition');
+if(recognition){const slides=[...recognition.querySelectorAll('.recognition-slide')],count=recognition.querySelector('.recognition-count');let current=0;
+const show=step=>{slides[current].hidden=true;current=(current+step+slides.length)%slides.length;slides[current].hidden=false;slides[current].classList.remove('entering');void slides[current].offsetWidth;slides[current].classList.add('entering');count.textContent=`${current+1} / ${slides.length}`;};
+recognition.querySelector('.prev').addEventListener('click',()=>show(-1));recognition.querySelector('.next').addEventListener('click',()=>show(1));
+recognition.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(-1);if(e.key==='ArrowRight')show(1);});}
+
+const contactForm = document.querySelector('#contact-form');
+const sendButton = contactForm.querySelector('[type="submit"]');
+const contactStatus = document.querySelector('#contact-status');
+fetch(contactForm.action).then(response => response.json()).then(({ready}) => {
+ if (!ready) return;
+ sendButton.disabled = false;
+ contactForm.querySelector('.contact-hint').hidden = true;
+}).catch(() => {});
+contactForm.addEventListener('submit', async event => {
+ event.preventDefault();
+ if (sendButton.disabled) return;
+ sendButton.disabled = true;
+ contactStatus.textContent = 'Sending…';
+ try {
+  const response = await fetch(contactForm.action, {
+   method: 'POST',
+   body: new URLSearchParams(new FormData(contactForm))
+  });
+  const result = await response.json();
+  if (response.ok && result.ok) {
+   contactForm.reset();
+   contactStatus.textContent = 'Thanks! Your message was sent.';
+  } else {
+   contactStatus.textContent = result.error || 'Couldn’t send your message. Please try again.';
+  }
+ } catch {
+  contactStatus.textContent = 'Couldn’t send your message. Please try again.';
+ } finally {
+  sendButton.disabled = false;
+ }
+});
+
+// Coming back from a project page (index.html#id) lands on that project's tile.
+const returningTo=document.getElementById(location.hash.slice(1));
+if(returningTo?.closest('.project')){const disclosure=returningTo.closest('details');if(disclosure)disclosure.open=true;
+ returningTo.scrollIntoView({block:'center',inline:'nearest'});returningTo.querySelector('.project-tile').focus({preventScroll:true});}
+
+// Thoughts emerge from the portrait quadrant under the pointer.
+// Scroll to a card's original flow position, not its currently pinned position.
+function revealStackCard(card){
+ const stack=card.closest('.featured-stack');
+ if(stack.classList.contains('is-pinned')){
+  const top=stack.getBoundingClientRect().top+scrollY+Number(card.dataset.feature)*Number(stack.dataset.step);
+  scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  card.querySelector('.card-reveal').focus({preventScroll:true});return;
+ }
+ const cards=[...stack.querySelectorAll('.featured-work')];
+ let top=stack.getBoundingClientRect().top+scrollY;
+ for(const item of cards){
+  if(item===card)break;
+  const style=getComputedStyle(item);
+  top+=item.offsetHeight+parseFloat(style.marginBottom||0)+parseFloat(style.marginTop||0);
+ }
+ const inset=parseFloat(getComputedStyle(card).top)||24;
+ scrollTo({top:Math.max(0,top-inset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ card.querySelector('.card-reveal').focus({preventScroll:true});
+}
+function stackCardIsOpen(card) {
+ const stack = card.closest('.featured-stack');
+ if (!stack.classList.contains('is-pinned')) return true;
+ const progress = Math.max(0, -stack.getBoundingClientRect().top) / Number(stack.dataset.step);
+ if (progress + .01 < Number(card.dataset.feature)) return false;
+ const next = card.nextElementSibling;
+ return !next || next.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1;
+}
+
+document.querySelectorAll('.featured-stack .featured-work').forEach(card=>{
+ const heading=card.querySelector('h3');
+ const button=document.createElement('button');
+ button.type='button';button.className='card-reveal';button.textContent=heading.textContent;
+ button.setAttribute('aria-label',`View project: ${heading.textContent}`);
+ heading.replaceChildren(button);
+ card.addEventListener('click',event=>{
+  if(event.target.closest('.featured-art,.featured-open'))return;
+  if (event.target.closest('.card-reveal') && stackCardIsOpen(card)) {
+   card.querySelector('.featured-open').click();
+   return;
+  }
+  revealStackCard(card);
+ });
+});
+
+// Reuse the same brand paths as the studio's book spines.
+document.querySelectorAll('.featured-work').forEach(card=>{
+ const name=card.id==='uizard'?'uizard':'miro',word=marks[name].word,b=word.box;
+ const logo=document.createElement('span');logo.className='card-company';
+ logo.innerHTML=`<svg role="img" aria-label="${name==='miro'?'Miro':'Uizard'}" viewBox="${b[0]} ${b[1]} ${b[2]-b[0]} ${b[3]-b[1]}"><path d="${word.d}"/></svg>`;
+ const description=card.querySelector('.featured-description');
+ const footer=document.createElement('div');
+ footer.className='featured-footer';
+ description.before(footer);
+ footer.append(description,logo);
+});
+
+const companyNames={miro:'Miro',dealfront:'Dealfront',tomtom:'TomTom',revotv:'RevoTV',uol:'University of Lodz'};
+document.querySelectorAll('.more-work .project').forEach(card=>{
+ const footer=card.querySelector('.mini-project-footer');
+ if(card.id==='tax-calculations'){
+  footer.insertAdjacentHTML('beforeend', '<img class="mini-project-logo" src="assets/projects/gft-technologies.png" width="212" height="88" alt="GFT Technologies">');
+  return;
+ }
+ const company=logoFor[card.id];
+ const word=marks[company]?.word;
+ if(!word)return;
+ const [left,top,right,bottom]=word.box;
+ footer.insertAdjacentHTML('beforeend', `<svg role="img" aria-label="${escapeHTML(companyNames[company]||company)}" viewBox="${left} ${top} ${right-left} ${bottom-top}"><path d="${word.d}"/></svg>`);
+});
