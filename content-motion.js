@@ -95,7 +95,7 @@
  const original = labels.map(label => [...label.childNodes]);
  const hobbies = [
   'Cat-proof apps. Tested by four cats.',
-  'My second life is behind the lens.',
+  'A roll of 35mm film',
   'Go for a run or chase a floorball?',
   'Play a video game or vibe-code one? Hmm…'
  ];

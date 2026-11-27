@@ -1473,8 +1473,7 @@ img.recognition-avatar {
     flex-direction: column;
   }
   #about .about-portrait > .thinking-studio {
-    margin-top: auto;
-    padding-top: 72px;
+    margin-block: auto;
     width: 100%;
   }
   #about .about-copy:not(.about-supporting) {
@@ -1530,7 +1529,7 @@ img.recognition-avatar {
   box-shadow: 0 5px 16px #22352b0d;
   opacity: 1;
   inset: auto;
-  inset-block-start: -24px;
+  inset-block-start: -72px;
   translate: none;
   cursor: default;
   justify-self: center;
@@ -1553,7 +1552,7 @@ img.recognition-avatar {
 }
 @container (min-width: 360px) {
   .thinking-studio .thoughts { display: contents; }
-  .thinking-studio .thought { inset-block-start: -48px; }
+  .thinking-studio .thought { inset-block-start: -96px; }
   .thinking-studio .portrait-toggle {
     grid-column: 2;
     grid-row: 1 / 3;
@@ -1564,8 +1563,8 @@ img.recognition-avatar {
   .thinking-studio :is(.thought-emotion, .thought-logic) { grid-column: 3; }
   .thinking-studio :is(.thought-system, .thought-emotion) { grid-row: 1; }
   .thinking-studio :is(.thought-less, .thought-logic) { grid-row: 2; }
-  .thinking-studio .thought-less { inset-inline-start: -24px; }
-  .thinking-studio .thought-logic { inset-inline-start: 24px; }
+  .thinking-studio .thought-system { inset-inline-start: 24px; }
+  .thinking-studio .thought-emotion { inset-inline-start: -24px; }
 }
 
 /* About and Recognition share one type scale. */
@@ -1819,3 +1818,6 @@ img.recognition-avatar {
 .dealfront-blue {
   filter: url("assets/dealfront-blue.svg#violet-to-blue");
 }
+
+.about-inline-link { font-weight: 600; }
+.about-inline-link:is(:hover, :focus-visible) { text-decoration: underline; }
