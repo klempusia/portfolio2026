@@ -179,8 +179,68 @@ let scrollFrame;
 document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(!link)return;const target=document.getElementById(link.getAttribute('href').slice(1));if(!target)return;e.preventDefault();if(target.tagName==='DETAILS'){let d=target;while(d){d.open=true;d=d.parentElement?.closest('details');}}history.replaceState(null,'',link.getAttribute('href'));cancelAnimationFrame(scrollFrame);const start=scrollY;const end=target.getBoundingClientRect().top+start-30;const duration=reduced.matches?0:380;const time=performance.now();function step(now){const progress=duration?Math.min(1,(now-time)/duration):1;scrollTo(0,start+(end-start)*(1-Math.pow(1-progress,3)));if(progress<1)scrollFrame=requestAnimationFrame(step);else{const focus=target.querySelector('summary')||target;if(!focus.hasAttribute('tabindex'))focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}}scrollFrame=requestAnimationFrame(step);});
 ['wheel','touchstart'].forEach(type=>addEventListener(type,()=>cancelAnimationFrame(scrollFrame),{passive:true}));
 const cat=document.querySelector('#cat');const sound=document.querySelector('#sound');let soundOn=false,audio,catTimer;
-sound.addEventListener('click',()=>{soundOn=!soundOn;sound.setAttribute('aria-pressed',String(soundOn));sound.innerHTML=`Sound ${soundOn?'on':'off'} <span>♪</span>`;});
-function purr(){if(!soundOn)return;try{audio??=new(window.AudioContext||window.webkitAudioContext)();audio.resume();const oscillator=audio.createOscillator(),gain=audio.createGain(),lfo=audio.createOscillator(),depth=audio.createGain();oscillator.type='triangle';oscillator.frequency.value=65;lfo.frequency.value=24;depth.gain.value=.025;gain.gain.setValueAtTime(.001,audio.currentTime);gain.gain.linearRampToValueAtTime(.045,audio.currentTime+.15);gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+2);lfo.connect(depth);depth.connect(gain.gain);oscillator.connect(gain).connect(audio.destination);oscillator.start();lfo.start();oscillator.stop(audio.currentTime+2);lfo.stop(audio.currentTime+2);oscillator.onended=()=>{oscillator.disconnect();lfo.disconnect();depth.disconnect();gain.disconnect();};}catch{document.querySelector('#announcement').textContent='The cat is purring. Audio is unavailable in this browser.';}}
+const studioMusic = new Audio('assets/audio/studio-mmm.m4a');
+studioMusic.preload = 'none';
+studioMusic.loop = true;
+const studioVolume = .42;
+studioMusic.volume = studioVolume;
+let meowVoice;
+
+function setStudioSound(enabled) {
+  soundOn = enabled;
+  sound.setAttribute('aria-pressed', String(enabled));
+  sound.innerHTML = `Sound ${enabled ? 'on' : 'off'} <span aria-hidden="true">♪</span>`;
+}
+
+sound.addEventListener('click', () => {
+  setStudioSound(!soundOn);
+  if (!soundOn) {
+    studioMusic.pause();
+    return;
+  }
+  studioMusic.play().catch(error => {
+    if (error.name === 'AbortError') return;
+    setStudioSound(false);
+    document.querySelector('#announcement').textContent = 'Studio music is unavailable.';
+  });
+});
+
+function meow() {
+  if (!soundOn || meowVoice) return;
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume().catch(() => {});
+    const start = audio.currentTime;
+    const voice = audio.createOscillator();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+    voice.type = 'sawtooth';
+    voice.frequency.setValueAtTime(480, start);
+    voice.frequency.exponentialRampToValueAtTime(760, start + .14);
+    voice.frequency.exponentialRampToValueAtTime(370, start + .62);
+    filter.type = 'bandpass';
+    filter.Q.value = 1.6;
+    filter.frequency.setValueAtTime(1650, start);
+    filter.frequency.exponentialRampToValueAtTime(640, start + .62);
+    gain.gain.setValueAtTime(.001, start);
+    gain.gain.linearRampToValueAtTime(.28, start + .08);
+    gain.gain.exponentialRampToValueAtTime(.001, start + .68);
+    voice.connect(filter).connect(gain).connect(audio.destination);
+    voice.onended = () => {
+      voice.disconnect();
+      filter.disconnect();
+      gain.disconnect();
+      studioMusic.volume = studioVolume;
+      meowVoice = undefined;
+    };
+    voice.start(start);
+    voice.stop(start + .69);
+    meowVoice = voice;
+    studioMusic.volume = .18;
+  } catch {
+    document.querySelector('#announcement').textContent = 'Cat audio is unavailable in this browser.';
+  }
+}
 // Petting shows one small green heart that drifts up a little and fades.
 const heartLayer=document.querySelector('#cat-hearts');
 function sendHearts(){
@@ -194,7 +254,7 @@ function sendHearts(){
   g.firstChild.animate([{opacity:0,translate:'0 0'},{opacity:1,offset:.25},{opacity:1,offset:.7},{opacity:0,translate:rise}],{duration:1800,delay:i*220,easing:'ease-out'}).onfinish=()=>g.remove();
  });
 }
-function pet(){sendHearts();clearTimeout(catTimer);cat.classList.add('petted');cat.setAttribute('aria-pressed','true');document.querySelector('#announcement').textContent='A happy cat. Purr…';purr();catTimer=setTimeout(()=>{cat.classList.remove('petted');cat.setAttribute('aria-pressed','false');},2600);}
+function pet(){sendHearts();clearTimeout(catTimer);cat.classList.add('petted');cat.setAttribute('aria-pressed','true');document.querySelector('#announcement').textContent='A happy cat. Meow!';meow();catTimer=setTimeout(()=>{cat.classList.remove('petted');cat.setAttribute('aria-pressed','false');},2600);}
 cat.addEventListener('click',pet);cat.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pet();}});
 
 
