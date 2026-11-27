@@ -178,13 +178,14 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let scrollFrame;
 document.addEventListener('click',e=>{const link=e.target.closest('a[href^="#"]');if(!link)return;const target=document.getElementById(link.getAttribute('href').slice(1));if(!target)return;e.preventDefault();if(target.tagName==='DETAILS'){let d=target;while(d){d.open=true;d=d.parentElement?.closest('details');}}history.replaceState(null,'',link.getAttribute('href'));cancelAnimationFrame(scrollFrame);const start=scrollY;const end=target.getBoundingClientRect().top+start-30;const duration=reduced.matches?0:380;const time=performance.now();function step(now){const progress=duration?Math.min(1,(now-time)/duration):1;scrollTo(0,start+(end-start)*(1-Math.pow(1-progress,3)));if(progress<1)scrollFrame=requestAnimationFrame(step);else{const focus=target.querySelector('summary')||target;if(!focus.hasAttribute('tabindex'))focus.setAttribute('tabindex','-1');focus.focus({preventScroll:true});}}scrollFrame=requestAnimationFrame(step);});
 ['wheel','touchstart'].forEach(type=>addEventListener(type,()=>cancelAnimationFrame(scrollFrame),{passive:true}));
-const cat=document.querySelector('#cat');const sound=document.querySelector('#sound');let soundOn=false,audio,catTimer;
+const cat=document.querySelector('#cat');const sound=document.querySelector('#sound');let soundOn=false,catTimer;
 const studioMusic = new Audio('assets/audio/studio-mmm.m4a');
 studioMusic.preload = 'none';
 studioMusic.loop = true;
 const studioVolume = .42;
 studioMusic.volume = studioVolume;
-let meowVoice;
+const catMeow = new Audio('assets/audio/cat-meow.m4a');
+catMeow.preload = 'none';
 
 function setStudioSound(enabled) {
   soundOn = enabled;
@@ -196,6 +197,7 @@ sound.addEventListener('click', () => {
   setStudioSound(!soundOn);
   if (!soundOn) {
     studioMusic.pause();
+    catMeow.pause();
     return;
   }
   studioMusic.play().catch(error => {
@@ -206,40 +208,12 @@ sound.addEventListener('click', () => {
 });
 
 function meow() {
-  if (!soundOn || meowVoice) return;
-  try {
-    audio ??= new (window.AudioContext || window.webkitAudioContext)();
-    audio.resume().catch(() => {});
-    const start = audio.currentTime;
-    const voice = audio.createOscillator();
-    const filter = audio.createBiquadFilter();
-    const gain = audio.createGain();
-    voice.type = 'sawtooth';
-    voice.frequency.setValueAtTime(480, start);
-    voice.frequency.exponentialRampToValueAtTime(760, start + .14);
-    voice.frequency.exponentialRampToValueAtTime(370, start + .62);
-    filter.type = 'bandpass';
-    filter.Q.value = 1.6;
-    filter.frequency.setValueAtTime(1650, start);
-    filter.frequency.exponentialRampToValueAtTime(640, start + .62);
-    gain.gain.setValueAtTime(.001, start);
-    gain.gain.linearRampToValueAtTime(.28, start + .08);
-    gain.gain.exponentialRampToValueAtTime(.001, start + .68);
-    voice.connect(filter).connect(gain).connect(audio.destination);
-    voice.onended = () => {
-      voice.disconnect();
-      filter.disconnect();
-      gain.disconnect();
-      studioMusic.volume = studioVolume;
-      meowVoice = undefined;
-    };
-    voice.start(start);
-    voice.stop(start + .69);
-    meowVoice = voice;
-    studioMusic.volume = .18;
-  } catch {
+  if (!soundOn || !catMeow.paused) return;
+  catMeow.currentTime = 0;
+  catMeow.play().catch(error => {
+    if (error.name === 'AbortError') return;
     document.querySelector('#announcement').textContent = 'Cat audio is unavailable in this browser.';
-  }
+  });
 }
 // Petting shows one small green heart that drifts up a little and fades.
 const heartLayer=document.querySelector('#cat-hearts');

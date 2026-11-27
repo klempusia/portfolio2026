@@ -398,11 +398,21 @@ const portfolioCases = {
   "sisu-camp": {
     "title": "Sisu Camp",
     "subtitle": "A four-week summer camp for Miro’s design org, built into Atlas.",
+    "cover": { "src": "assets/projects/sisu/preview.jpg", "width": 1200, "height": 581 },
+    "story": {
+      "hook": "What if finding your sisu also meant knowing when to slow down?",
+      "beats": [
+        { "image": 0, "title": "A little summer camp inside Atlas", "caption": "Atlas is Miro’s internal space where designers share project updates and keep up with each other’s work. I built a four-week summer camp there, inspired by Finland, which topped the 2025 World Happiness Report for the eighth year in a row. I wanted to bring a little of that Finnish spirit to our summer and explore how sisu, the quiet determination to keep going, could go hand in hand with slowing down." },
+        { "image": 1, "title": "Find your own rhythm", "caption": "The flip cards made room for curiosity. You could discover a Finnish word, see how you were doing, or just get a feel for the camp. Balance was something you could return to at your own pace." },
+        { "image": 2, "title": "Make a little room for life outside work", "caption": "Each week offered a small invitation to try something away from the screen. A walk, a sauna, cooking something slowly, or an evening doing very little. Back in Atlas, photos from the team let everyone share a little of their summer." }
+      ],
+      "result": "Over four weeks, people shared photos of their small breaks in the camp feed. Those moments also appeared in the main Atlas feed, where teammates could see and celebrate them."
+    },
     "role": "Designer and builder",
     "period": "Aug to Sep 2026",
     "team": "With Mauricio Wolff, who helped bring it safely into Atlas and added dark mode",
     "status": "Ran 12 Aug to 8 Sep 2026 inside Atlas",
-    "intro": "Finland has been ranked the world’s happiest country eight years in a row, so for our design org’s summer camp we borrowed its wisdom. Sisu Camp ran for four weeks inside Atlas, our internal design feed. Each week explored one Finnish value (Luonto, Rohkeus, Yhteys and Rauha) with a small real-life challenge that people completed, shared and cheered on together.",
+    "intro": "Sisu Camp was a four-week summer camp for Miro’s design team, built into Atlas, where Miro designers share project updates and keep up with each other’s work. Each week took inspiration from a Finnish value. Luonto is nature, Rohkeus is courage, Yhteys is connection, and Rauha is peace. The challenges gave people a reason to step away from work and a place to share what they did.",
     "problem": "Summer is when people need a break most and are least likely to take one. A camp could nudge them away from the screen, but only if joining took seconds and felt like fun, not like another workplace initiative.",
     "ownership": "I designed and built the camp experience in code: the weekly themes and challenge prompts, the flip-card deck, the activity feed, week history and the Sisu level. I kept tuning it while the camp was live.",
     "decisions": [
@@ -618,7 +628,7 @@ Object.assign(portfolioCases, {
     "title": "RevoTV",
     "subtitle": "Designing a TV interface around the buttons on the remote.",
     "role": "UX/UI Design Lead",
-    "intro": "A complete UX system for a TVBox platform, shaped around remote-control navigation.",
+    "intro": "RevoTV was a new TVBox designed for a very diverse group of viewers. They were already used to an older system, but their viewing habits and needs varied widely. I interviewed viewers with help from customer support, gathered feedback through surveys, and tried the hardware myself. That gave me a starting point for designing how the new box would feel from the sofa.",
     "problem": "On a TV, every action starts with the remote. I had to think through how people would move between options, select one and get back to where they started.",
     "ownership": "I led the end-to-end UX and UI design for RevoTV, from user research and navigation flows to interactive prototypes and high-fidelity screens. I ran usability tests with a customer support representative, worked closely with engineering on the TVBox constraints and iterated the designs based on feedback.",
     "images": [
@@ -638,6 +648,11 @@ Object.assign(portfolioCases, {
       }
     ],
     "story": {
+      "hook": "Designing for the sofa, one button press at a time.",
+      "journey": [
+        ["Start with the old box", "I spoke with viewers and tested the hardware to understand what they already knew and what the new box could support."],
+        ["Try it with the remote", "I turned sketches into clickable wireframes, then worked through the flows with users, customer support and engineering."]
+      ],
       "beats": [
         {
           "image": 0,

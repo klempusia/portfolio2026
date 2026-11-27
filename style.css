@@ -1561,10 +1561,10 @@ img.recognition-avatar {
   }
   .thinking-studio :is(.thought-system, .thought-less) { grid-column: 1; }
   .thinking-studio :is(.thought-emotion, .thought-logic) { grid-column: 3; }
-  .thinking-studio :is(.thought-system, .thought-emotion) { grid-row: 1; }
+  .thinking-studio :is(.thought-system, .thought-emotion) { grid-row: 1; inset-block-start: -72px; }
   .thinking-studio :is(.thought-less, .thought-logic) { grid-row: 2; }
-  .thinking-studio .thought-system { inset-inline-start: 24px; }
-  .thinking-studio .thought-emotion { inset-inline-start: -24px; }
+  .thinking-studio .thought-system { inset-inline-start: 48px; }
+  .thinking-studio .thought-emotion { inset-inline-start: -48px; }
 }
 
 /* About and Recognition share one type scale. */
@@ -1712,6 +1712,7 @@ img.recognition-avatar {
     position: relative;
     padding-inline-start: 22px;
   }
+  [data-project="revotv"] .story-journey li + li { padding-inline-start: 32px; }
   .story-journey li + li::before {
     content: '→';
     position: absolute;

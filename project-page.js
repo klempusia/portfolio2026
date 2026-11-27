@@ -6,6 +6,7 @@
  const meta=projects.find(p=>p.id===id);
  const c=portfolioCases[id];
  if(!c&&!meta){main.innerHTML='<h1>Project not found</h1><p><a class="text-link" href="index.html#work">See all work</a></p>';return;}
+ main.dataset.project = id;
  const employer=meta?.group==='miro'?'Miro':projectEmployers[id];
  const eyebrow=employer?`At ${employer}`:meta?.group==='side'?'Outside the brief':'';
  const title=c?.title||meta.title;
