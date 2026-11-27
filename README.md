@@ -64,3 +64,19 @@ The sculpture now stands on the top shelf and the camera (the Picstories link) o
 ## Contact delivery
 
 Set `RESEND_API_KEY` and `CONTACT_FROM` in the Node server environment, then restart it. Use a sender on a Resend-verified domain. For a public HTTPS deployment behind a proxy, set `CONTACT_ORIGIN` to the public origin and route `/api/contact` to the Node server. The in-memory spam limit uses the connection address, so visitors behind the same proxy share the limit.
+
+## GitHub Pages
+
+Run `npm run build` to stage the tracked static website in `dist/`. The site uses
+relative asset URLs and is served at the root (`/`) of `annagadomska.site`.
+The Pages workflow builds and deploys on pushes to `main`.
+
+In the repository's **Settings → Pages**, select **GitHub Actions** as the
+publishing source and enter `annagadomska.site` as the custom domain. At the DNS
+provider, point the apex to GitHub Pages using the
+[official DNS instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
+Enable **Enforce HTTPS** once GitHub provisions the certificate.
+
+The build excludes the local Node server and contact handler. GitHub Pages
+cannot run `/api/contact`, so the existing email fallback is available and
+form submission needs a separately hosted backend.
