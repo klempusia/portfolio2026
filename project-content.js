@@ -574,55 +574,70 @@ const portfolioCases = {
 // Imported from Anna’s previous public portfolio; Dad Game supplied directly by Anna.
 Object.assign(portfolioCases, {
   "uizard": {
-    "visualStory": {"highlights": [0, 2], "chapters": [["Refining the import workflow", [1]]]},
+    "visualStory": {"highlights": [0, 2], "chapters": [["From copying in Figma to editing in Uizard", [1, 3]]]},
     "overview": {
-      "delivered": "A Figma-to-Uizard plugin that reached 42.6k users, as reported in my previous portfolio.",
-      "owned": "I designed the plugin and refined the flow through research and iterative testing.",
-      "value": "Teams can turn Figma components into interactive prototypes without rebuilding them."
+      "delivered": "A Figma plugin for transferring selected design elements into Uizard as editable components.",
+      "owned": "I owned the plugin design, user research and testing. I worked closely with engineers to understand how the two editors handle design elements and decide what we could reliably import.",
+      "value": "Designers can start prototyping in Uizard with the work they already have in Figma, saving time they would otherwise spend recreating it."
     },
     "title": "Figma to Uizard",
-    "subtitle": "From a Figma design system to an interactive Uizard prototype.",
-    "role": "Product Designer",
-    "intro": "A plugin that converts Figma components into native Uizard elements, so designers can build interactive prototypes using the design systems they already have.",
-    "problem": "Customers needed to bring their Figma design systems into Uizard without rebuilding their components.",
-    "ownership": "I designed the plugin experience and refined it through user research and iterative testing.",
+    "subtitle": "Bring designs from Figma into Uizard and keep them editable.",
+    "role": "Product Designer · Design, research and user testing",
+    "statusLines": ["Launched February 2024", "42.6k users"],
+    "intro": "The handoff spans two editors. I designed the Figma side around a familiar action: select the elements you need and copy them before continuing in Uizard.",
+    "problem": "Teams had already invested in their Figma designs. Recreating those elements in a second editor slowed down the move from design to prototype.",
+    "ownership": "I designed the plugin, conducted user research and ran iterative usability tests. I worked closely with engineers to understand how Figma and Uizard represent elements, what would survive the transfer and where the formats differed. Together we defined what the import could preserve reliably and used those limits to shape the workflow.",
+    "story": {
+      "beats": [
+        {"image": 0, "title": "Start with the design you already have", "caption": "The plugin shows how many elements are selected in Figma before you copy them."},
+        {"image": 1, "title": "Confirm the copy and show where to go next", "caption": "I designed the confirmation to make it clear that the elements were copied and that the next step happens in the Uizard editor."},
+        {"image": 2, "title": "Keep the design editable after import", "caption": "Working with engineering, I helped define what could carry over reliably as native Uizard elements."},
+        {"image": 3, "title": "Paste the elements and keep editing", "caption": "In Uizard, the imported buttons and card can be selected and adjusted. That gives designers a starting point for prototyping with their existing work.", "link": {"label": "Screenshot from Uizard’s plugin walkthrough", "url": "https://uizard.io/blog/figma-to-uizard-figma-plugin/"}}
+      ]
+    },
     "images": [
       {
         "src": "assets/projects/archive/9fcc6704-6aaa-4003-819f-93758a4bf91d.png",
         "width": 1920,
         "height": 1080,
-        "caption": "Figma to Uizard Plugin, screen 1",
+        "caption": "Copy selected elements from Figma into Uizard",
         "kind": "Project screen"
       },
       {
         "src": "assets/projects/archive/90e168f1-a33c-4c7a-b91d-5d080c52a9b4.png",
         "width": 1920,
         "height": 1080,
-        "caption": "Figma to Uizard Plugin, screen 2",
+        "caption": "The plugin confirms that the elements were copied and explains how to paste them in Uizard.",
         "kind": "Project screen"
       },
       {
         "src": "assets/projects/archive/e6244188-fe8f-4bae-b490-1d1a9a5c76c7.png",
         "width": 1920,
         "height": 1080,
-        "caption": "Figma to Uizard Plugin, screen 3",
+        "caption": "Figma elements in the Uizard import workflow.",
+        "kind": "Project screen"
+      },
+      {
+        "src": "assets/projects/archive/uizard-editable-import.png",
+        "width": 2000,
+        "height": 1240,
+        "caption": "Imported buttons and a card selected in the Uizard editor, with editable properties in the Design panel.",
         "kind": "Project screen"
       }
     ],
     "decisions": [
       [
-        "Keep the design system intact",
-        "Component-library integration and design-system preservation were central to the conversion workflow."
+        "Keep imported elements editable",
+        "I worked with engineering to balance fidelity with editability. The goal was to preserve as much of the original design as the two editors could reliably support, while giving people native Uizard elements they could keep working with."
       ],
       [
         "Make the handoff straightforward",
-        "A one-click conversion flow connects Figma components with native Uizard elements."
+        "The plugin shows how many elements are selected and provides a Copy action. Designers then paste the selection into the Uizard editor."
       ]
     ],
-    "outcome": "The plugin reached 42.6k users, as reported in my previous portfolio.",
     "link": {
-      "url": "https://ag2025portfolio.lovable.app/",
-      "label": "Original portfolio entry"
+      "url": "https://uizard.io/blog/figma-to-uizard-figma-plugin/",
+      "label": "See the plugin walkthrough on Uizard"
     }
   },
   "dealfront-ui": {
