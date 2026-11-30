@@ -3,13 +3,13 @@ const portfolioCases = {
   "knowledge": {
     "visualStory": {"highlights": [2, 4], "chapters": [["The standalone Glean experiment", [0, 1]], ["Making AI answers traceable", [3]]]},
     "overview": {
-      "delivered": "Glean reached general availability in September 2025. Copilot and Gemini entered private beta after my handover.",
-      "owned": "I led source selection and citation design, then brought those patterns into Sidekicks and the design system.",
-      "value": "Teams can use company knowledge on a Miro board and trace AI answers back to their sources."
+      "delivered": "Glean reached general availability in September 2025. Copilot and Gemini entered private beta soon after that.",
+      "owned": "I led research and user testing for the standalone apps.\nAfter we shifted to a connector-based approach, I owned integration design across Sidekicks, Flows and Miro Search, including setup, citations and canvas interactions.",
+      "value": "Teams can find company knowledge and trace AI answers back to their sources right in Miro. With everything in one place, they can stay focused on the work at hand."
     },
     "title": "Knowledge Integrations",
     "subtitle": "From a standalone knowledge app to answers with sources, inside Miro.",
-    "role": "Led design",
+    "role": "Led research and design",
     "period": "Nov 2024 to Jan 2026",
     "team": "With product, engineering, research, content and the Sidekicks team",
     "status": "Glean live · Copilot & Gemini in private beta",
@@ -32,9 +32,9 @@ const portfolioCases = {
       "result": "Glean GA in Sep 2025. The citations I designed still power answers in Miro AI!",
       "lesson": "Design the activation path as carefully as the experience after it."
     },
-    "intro": "It started as a Glean MVP: a Miro app that brought company knowledge onto the canvas. It reached around 700 Marketplace downloads. Not a runaway hit, but it taught us what mattered. We scaled the pattern to other AI agents (Microsoft Copilot and Gemini), then made the bigger move and built knowledge directly into Miro’s Sidekicks. The citations I designed for the Glean app grew into the ones Sidekicks still use today, with sources you can drag straight onto the canvas.",
+    "intro": "It started as a Glean MVP: a Miro app that brought company knowledge onto the canvas. It reached around 700 Marketplace downloads. Not a runaway hit, but it taught us what mattered. We scaled the pattern to other AI agents (Microsoft Copilot and Gemini), then made the bigger move and built knowledge directly into Miro’s Sidekicks. In Sidekicks, I designed citations that let people trace an answer to its sources and bring those sources onto the canvas.",
     "problem": "People had to move between their knowledge tools and their board. Bringing the answer into Miro was only part of the problem: they also needed to understand where it came from, what generated it and what they could do with it next.",
-    "ownership": "I led design for how people discover and use company knowledge in Miro, from choosing sources to seeing citations in AI answers. I shaped research with internal Glean users, worked through legal constraints with the team, and carried the patterns into Sidekicks and the design system.",
+    "ownership": "I led the research and ran user testing for the standalone apps. When we brought knowledge into Miro AI Chat (Sidekicks), I owned the integration design, including source selection, citations and ways to bring cited material onto the canvas. I also designed the configuration flows and extended the integrations to Flows and the Omnibar (Miro Search).",
     "decisions": [
       [
         "Be clear about who does what",
@@ -49,7 +49,7 @@ const portfolioCases = {
         "Alongside drag-to-canvas, I designed an “Add to canvas” route for accessibility. I also worked on handover to Sidekick and expired-authentication states."
       ]
     ],
-    "outcome": "Glean reached general availability in September 2025. Copilot and Gemini knowledge integrations went into private beta in February 2026, after my January handover. The citations that started in the Glean app still back answers in Sidekicks today, sources and drag-to-canvas included.",
+    "outcome": "Glean reached general availability in September 2025. Copilot and Gemini knowledge integrations went into private beta in February 2026, after my January handover. The citation patterns I designed for Sidekicks show where answers come from and let people drag sources onto the canvas.",
     "learning": "Interest did not reliably become regular use. Setup required admins on both the knowledge-provider and Miro sides. My biggest lesson: design the activation path as carefully as the experience after connection.",
     "quote": {
       "text": "the slick UI/UX design",
