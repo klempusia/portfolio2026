@@ -27,10 +27,18 @@ const projectHTML=p=>{
 };
 document.querySelector('#project-list').innerHTML='<div class="featured-stack">'+featuredWork.map(([id,title],index)=>{
  const image=portfolioCases[id].images[0];
- const visual=id==='brand-center'?`<img src="assets/projects/brand/brand-themes-hero.png" width="2942" height="1893" alt="" decoding="async">`:`<img src="${escapeHTML(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async">`;
+ const cardTitle=id==='knowledge'?'AI Integrations':title;
+ const artSubtitle={
+  'brand-center':'Making Miro boards look like your brand.',
+  knowledge:projectSummaries.knowledge
+ }[id];
+ const artCopy=artSubtitle?`<div class="featured-art-copy"><h3>${escapeHTML(cardTitle)}</h3><p>${escapeHTML(artSubtitle)}</p></div>`:'';
+ const visual=artCopy+(id==='brand-center'
+  ?`<img src="assets/projects/brand/brand-themes-hero.png" width="2942" height="1893" alt="" decoding="async">`
+  :`<img src="${escapeHTML(image.src)}" width="${image.width}" height="${image.height}" alt="" loading="lazy" decoding="async">`);
 
- return `<article class="featured-work project" id="${id}" data-feature="${index}"><div class="featured-link"><button type="button" class="featured-art" data-case="${id}" data-screen="0"${id==='brand-center'?' data-brand-cover':''} aria-label="Enlarge ${title} preview">${visual}</button><div class="featured-heading"><span class="featured-number">0${index+1}</span><h3>${id==='brand-center'?projectSummaries[id]:title}</h3><a class="featured-open project-tile" href="${projectURL(id)}" aria-label="Read full story: ${title}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg><span class="story-label" aria-hidden="true">Read full story</span></a></div><p class="featured-description">${id==='brand-center'?title:projectSummaries[id]}</p></div></article>`;
-}).join('')+`</div><section class="more-work" aria-labelledby="more-title"><div class="more-heading"><span class="featured-number">04</span><h2 id="more-title">More projects</h2></div><div class="project-rail"><div class="project-track" id="more-projects" tabindex="0" role="region" aria-label="More projects, use left and right arrow keys to browse">${moreProjects.map(projectHTML).join('')}</div><button class="rail-arrow rail-prev" type="button" aria-label="Previous projects" aria-controls="more-projects">‹</button><button class="rail-arrow rail-next" type="button" aria-label="Next projects" aria-controls="more-projects">›</button></div></section>`;
+ return `<article class="featured-work project" id="${id}" data-feature="${index}"><a class="featured-link" href="${projectURL(id)}" aria-label="Read full story: ${escapeHTML(cardTitle)}"><div class="featured-heading"><h3>${escapeHTML(cardTitle)}</h3></div><div class="featured-art">${visual}</div><div class="featured-footer"></div></a></article>`;
+}).join('')+`</div><section class="more-work" aria-labelledby="more-title"><div class="more-heading"><h2 id="more-title">More projects</h2></div><div class="project-rail"><div class="project-track" id="more-projects" tabindex="0" role="region" aria-label="More projects, use left and right arrow keys to browse">${moreProjects.map(projectHTML).join('')}</div><button class="rail-arrow rail-prev" type="button" aria-label="Previous projects" aria-controls="more-projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button class="rail-arrow rail-next" type="button" aria-label="Next projects" aria-controls="more-projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></section>`;
 {
  const rail = document.querySelector('.more-work .project-rail');
  const track = rail.querySelector('.project-track');
@@ -156,7 +164,7 @@ const ink='fill="none" stroke="#1d201e" stroke-width="2" stroke-linecap="round" 
 // Binder labels: every brand icon is the size of the Miro tile (ICON) and every word has the same x-height (LETTER),
 // centred on the binder's front face (measured from the illustration). Reads bottom to top.
 const ICON=16,LETTER=8.5,GAP=4.5;
-const faces={knowledge:[1077,203],'brand-center':[1121,203],'curated-templates':[1184.5,203],'google-chat':[1246.5,203],uizard:[1072.5,374],'dealfront-ui':[1120.5,374],'dealfront-integrations':[1173.5,374],tomtom:[1224,374],revotv:[1070.5,540],uol:[1122,540],'dad-game':[1064.5,705],'sisu-camp':[1124,705]};
+const faces={knowledge:[1077,203],'brand-center':[1121,203],'curated-templates':[1184.5,203],'google-chat':[1246.5,203],uizard:[1072.5,374],'dealfront-ui':[1120.5,374],'dealfront-integrations':[1173.5,374],tomtom:[1224,374],revotv:[1070.5,540],uol:[1122,540],'dad-game':[1066,705],'sisu-camp':[1122.5,705]};
 const label=(b,parts)=>{const [cx,cy]=faces[b.id];const total=parts.reduce((t,p,i)=>t+p.w+(i?GAP:0),0);let x=-total/2;
  const inner=parts.map((p,i)=>{const out=p.draw(x+(i?GAP:0));x+=p.w+(i?GAP:0);return out;}).join('');
  return`<g transform="translate(${cx} ${cy}) rotate(-90)" fill="${b.ink}" opacity="${b.ink==='#1b1d1b'?.9:1}"${b.logo?' filter="url(#xerox)"':''}>${inner}</g>`;};
@@ -167,10 +175,11 @@ const wordPart=(m,xh,traced,centre)=>{const s=LETTER/xh,base=traced?m.box[3]:0,y
 const tweak={uol:{icon:1.45,word:.74},revotv:{word:1.35}};
 const brand=(b,key)=>{const t=tweak[key]||{},m=marks[key],word=wordPart(m.word,m.xh/(t.word||1),key!=='uizard',m.center);return label(b,m.icon?[iconPart({...m.icon,iconScale:t.icon}),word]:[word]);};
 const logos={revotv:b=>brand(b,'revotv'),uol:b=>brand(b,'uol'),miro:b=>brand(b,'miro'),uizard:b=>brand(b,'uizard'),dealfront:b=>brand(b,'dealfront'),tomtom:b=>brand(b,'tomtom')};
-// Names without a logo are written in the tooltip hand (Patrick Hand).
-const plainName=b=>{const lines=[b.title],s=LETTER/marks.namesXh,pitch=LETTER*1.9,[cx,cy]=faces[b.id];
- const inner=lines.map((t,i)=>{const m=marks.names[t],w=(m.box[2]-m.box[0])*s,dy=(i-(lines.length-1)/2)*pitch;return`<path transform="translate(${(-w/2-m.box[0]*s).toFixed(2)} ${(dy+LETTER/2).toFixed(2)}) scale(${s.toFixed(4)})" d="${m.d}"/>`;}).join('');
- return`<g transform="translate(${cx} ${cy}) rotate(-90)" fill="${b.ink}" opacity="${b.ink==='#1b1d1b'?.9:1}">${inner}</g>`;};
+const plainName=b=>{
+ const [cx,cy]=faces[b.id];
+ const fontSize=11.5;
+ return `<text class="book-spine-title" transform="translate(${cx} ${cy}) rotate(-90)" y="${fontSize*.35}" font-size="${fontSize}" text-anchor="middle" fill="${b.ink}">${escapeHTML(b.title.toUpperCase())}</text>`;
+};
 // Like library shelf tags: every binder's label sits on its top edge, nudged right, at the same tilt.
 const bookLabel=b=>`translate(${b.x+b.w/2+18-177} ${b.y-30}) rotate(-6 177 23)`;
 document.querySelector('#books').innerHTML=shelfBooks.map((b,i)=>`<a href="${projectURL(b.id)}" class="studio-hit book" aria-label="Explore ${b.title}" style="--ox:${b.x+b.w/2}px;--oy:${b.y+b.h}px"><rect class="hit-area book-art" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="2"/><g class="book-logo" pointer-events="none">${b.logo?logos[b.logo](b):plainName(b)}</g><g class="scene-label" transform="${bookLabel(b)}"><rect width="355" height="40" rx="4"/><text x="177" y="26">${b.title}</text></g></a>`).join('');
@@ -301,61 +310,14 @@ contactForm.addEventListener('submit', async event => {
 // Coming back from a project page (index.html#id) lands on that project's tile.
 const returningTo=document.getElementById(location.hash.slice(1));
 if(returningTo?.closest('.project')){const disclosure=returningTo.closest('details');if(disclosure)disclosure.open=true;
- returningTo.scrollIntoView({block:'center',inline:'nearest'});returningTo.querySelector('.project-tile').focus({preventScroll:true});}
+ returningTo.scrollIntoView({block:'center',inline:'nearest'});returningTo.querySelector('.featured-link, .project-tile').focus({preventScroll:true});}
 
 // Thoughts emerge from the portrait quadrant under the pointer.
 // Scroll to a card's original flow position, not its currently pinned position.
-function revealStackCard(card){
- const stack=card.closest('.featured-stack');
- if(stack.classList.contains('is-pinned')){
-  const top=stack.getBoundingClientRect().top+scrollY+Number(card.dataset.feature)*Number(stack.dataset.step);
-  scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-  card.querySelector('.card-reveal').focus({preventScroll:true});return;
- }
- const cards=[...stack.querySelectorAll('.featured-work')];
- let top=stack.getBoundingClientRect().top+scrollY;
- for(const item of cards){
-  if(item===card)break;
-  const style=getComputedStyle(item);
-  top+=item.offsetHeight+parseFloat(style.marginBottom||0)+parseFloat(style.marginTop||0);
- }
- const inset=parseFloat(getComputedStyle(card).top)||24;
- scrollTo({top:Math.max(0,top-inset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
- card.querySelector('.card-reveal').focus({preventScroll:true});
-}
-function stackCardIsOpen(card) {
- const stack = card.closest('.featured-stack');
- if (!stack.classList.contains('is-pinned')) return true;
- const progress = Math.max(0, -stack.getBoundingClientRect().top) / Number(stack.dataset.step);
- if (progress + .01 < Number(card.dataset.feature)) return false;
- const next = card.nextElementSibling;
- return !next || next.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1;
-}
-
-document.querySelectorAll('.featured-stack .featured-work').forEach(card=>{
- const heading=card.querySelector('h3');
- const button=document.createElement('button');
- button.type='button';button.className='card-reveal';button.textContent=heading.textContent;
- button.setAttribute('aria-label',`View project: ${heading.textContent}`);
- heading.replaceChildren(button);
- card.addEventListener('click',event=>{
-  if(event.target.closest('.featured-art,.featured-open'))return;
-  if (event.target.closest('.card-reveal') && stackCardIsOpen(card)) {
-   card.querySelector('.featured-open').click();
-   return;
-  }
-  revealStackCard(card);
- });
-});
-
 // Reuse the same brand paths as the studio's book spines.
 document.querySelectorAll('.featured-work').forEach(card=>{
  const name=card.id==='uizard'?'uizard':'miro',word=marks[name].word,b=word.box;
  const logo=document.createElement('span');logo.className='card-company';
  logo.innerHTML=`<svg role="img" aria-label="${name==='miro'?'Miro':'Uizard'}" viewBox="${b[0]} ${b[1]} ${b[2]-b[0]} ${b[3]-b[1]}"><path d="${word.d}"/></svg>`;
- const description=card.querySelector('.featured-description');
- const footer=document.createElement('div');
- footer.className='featured-footer';
- description.before(footer);
- footer.append(description,logo);
+ card.querySelector('.featured-footer').append(logo);
 });

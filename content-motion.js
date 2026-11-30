@@ -38,11 +38,14 @@
  const stack=document.querySelector('.featured-stack');if(!stack)return;
  const cards=[...stack.children],stage=document.createElement('div');stage.className='stack-stage';
  cards.forEach(card=>stage.append(card));stack.append(stage);
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');let frame,peek=64;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ let frame,peek=64;
  let cardSizes=[];
  function layout(){
   const enabled=!reduced.matches;
   peek=Math.min(64,Math.round(innerWidth*.06),Math.round(innerHeight*.07));
+  const stackClearance=32+(cards.length-1)*peek;
+  stack.style.setProperty('--stack-clearance',`${stackClearance}px`);
   stack.classList.toggle('is-pinned',enabled);
   const step=Math.round(innerHeight*.54);stack.dataset.step=step;
   cardSizes=cards.map((card,i)=>{
@@ -58,10 +61,10 @@
   paint();
  }
  function paint(){
-  frame=null;if(!stack.classList.contains('is-pinned')){cards.forEach(c=>{c.style.removeProperty('--card-y');c.inert=false;});return;}
+  frame=null;if(!stack.classList.contains('is-pinned')){cards.forEach(c=>{c.style.removeProperty('--card-y');c.style.removeProperty('clip-path');c.inert=false;});return;}
   const progress=Math.max(0,-stack.getBoundingClientRect().top)/Number(stack.dataset.step);
   let previousBottom=0;
-  cards.forEach((card,i)=>{
+  const positions=cards.map((card,i)=>{
    const {top,height}=cardSizes[i];
    const arrival=Math.max(0,Math.min(1,progress-(i-1)));
    const restingTop=top+i*peek;
@@ -69,6 +72,14 @@
    const visualTop=i===0?restingTop:startingTop+(restingTop-startingTop)*arrival;
    card.style.setProperty('--card-y',`${visualTop-top}px`);
    previousBottom=visualTop+height;
+   return {top:visualTop,bottom:previousBottom};
+  });
+  cards.forEach((card,i)=>{
+   const {bottom}=positions[i];
+   const next=positions[i+1];
+   const coveredBottom=next&&next.top<bottom?Math.max(0,bottom-next.bottom):0;
+   if(coveredBottom)card.style.clipPath=`inset(0 0 ${coveredBottom}px)`;
+   else card.style.removeProperty('clip-path');
   });
  }
  addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(paint);},{passive:true});

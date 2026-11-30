@@ -22,22 +22,26 @@ function storyFor(c){
   lesson:s.lesson||firstSentence(c.learning)
  };
 }
-function renderBeat(id,c,beat,i){
+function renderBeat(id,c,beat,headingTag){
  const e=escapeHTML,im=c.images[beat.image];
  const link=beat.link;
- const heading=`<div class="beat-text"><span class="beat-number">${String(i+1).padStart(2,'0')}</span><h3>${e(beat.title)}</h3>${beat.caption?`<p>${e(beat.caption)}</p>`:''}${link?`<p><a class="text-link case-external" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)}<span class="external-link-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></a></p>`:''}</div>`;
+ const heading=`<div class="beat-text"><${headingTag}>${e(beat.title)}</${headingTag}>${beat.caption?`<p>${e(beat.caption)}</p>`:''}${link?`<p><a class="text-link case-external" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)}<span class="external-link-icon" aria-hidden="true"></span><span class="sr-only"> (opens in a new tab)</span></a></p>`:''}</div>`;
  if(!im)return `<li class="story-beat">${heading}</li>`;
- if(im.video)return `<li class="story-beat">${heading}<div class="recording-wrap"><video class="project-recording" autoplay muted loop playsinline preload="metadata" poster="${e(im.src)}" aria-label="${e(im.caption)}"><source src="${e(im.video)}" type="video/mp4"><a href="${e(im.video)}">Watch recording</a></video><button class="recording-toggle" type="button" aria-label="Pause animation"><span aria-hidden="true">Ⅱ</span></button></div></li>`;
+ if(im.video)return `<li class="story-beat">${heading}<div class="recording-wrap${im.width < im.height ? ' recording-wrap-portrait' : ''}"><video class="project-recording" autoplay muted loop playsinline preload="metadata" poster="${e(im.src)}" aria-label="${e(im.caption)}"><source src="${e(im.video)}" type="video/mp4"><a href="${e(im.video)}">Watch recording</a></video><button class="recording-toggle" type="button" aria-label="Pause animation"><span aria-hidden="true">Ⅱ</span></button></div></li>`;
 
  return `<li class="story-beat">${heading}<button class="screen-button" type="button" data-case="${id}" data-screen="${beat.image}" aria-label="Enlarge screen: ${e(im.caption)}"><span class="beat-frame" style="${screenFrameStyle(im)}">${id==='tax-calculations'?renderTaxMockup(im, im.caption):`<img${id==='dealfront-ui'&&beat.image===0?' class="dealfront-blue"':''} src="${im.src}" width="${im.width}" height="${im.height}" alt="${e(im.caption)}" loading="lazy" decoding="async">`}</span></button></li>`;
 }
-function renderDetails(c){
+function renderBeats(id,c,beats,headingTag='h3'){
+ return beats.length?`<ul class="story-beats" role="list">${beats.map(beat=>renderBeat(id,c,beat,headingTag)).join('')}</ul>`:'';
+}
+function renderDetails(c,chapters){
  const e=escapeHTML;
- return `<details class="full-story"><summary>The full story <span>Problem, ownership, decisions</span></summary>
- <p class="case-lead">${e(c.intro)}</p>
- <div class="case-story"><div><h4>THE PROBLEM</h4><p>${e(c.problem)}</p></div><div><h4>WHAT I OWNED</h4><p>${e(c.ownership)}</p>${c.team?`<p class="case-collaboration">${e(c.team)}.</p>`:''}</div></div>
- ${c.decisions.length?`<div class="case-decisions"><h4>A FEW DECISIONS THAT MATTERED</h4><ol>${c.decisions.map(d=>`<li><h5>${e(d[0])}</h5><p>${e(d[1])}</p></li>`).join('')}</ol></div>`:''}
+ return `<details class="full-story"><summary>The full story <span>${chapters?'Decisions and design explorations':'Problem, ownership, decisions'}</span></summary>
+ ${c.intro?`<p class="case-lead">${e(c.intro)}</p>`:''}
+ ${c.problem||c.ownership?`<div class="case-story">${c.problem?`<div><h4>THE PROBLEM</h4><p>${e(c.problem)}</p></div>`:''}${c.ownership?`<div><h4>WHAT I OWNED</h4><p>${e(c.ownership)}</p>${c.team?`<p class="case-collaboration">${e(c.team)}.</p>`:''}</div>`:''}</div>`:''}
+ ${c.decisions?.length?`<div class="case-decisions"><h4>A FEW DECISIONS THAT MATTERED</h4><ol>${c.decisions.map(d=>`<li><h5>${e(d[0])}</h5><p>${e(d[1])}</p></li>`).join('')}</ol></div>`:''}
  ${c.signal?`<aside class="case-signal"><strong>${e(c.signal.value)}</strong><div><p>${e(c.signal.label)}</p><small>${e(c.signal.note)}</small></div></aside>`:''}
+ ${chapters}
  ${c.outcome?`<div class="case-story case-results"><div><h4>WHERE IT LANDED</h4><p>${e(c.outcome)}</p></div>${c.learning?`<div><h4>WHAT I TOOK FROM IT</h4><p>${e(c.learning)}</p></div>`:''}</div>`:''}
  </details>`;
 }
@@ -46,16 +50,27 @@ function renderCase(id){
  const links=c.links||(c.link?[c.link]:[]);
  const outcomeLink=s.result&&links.find(link=>link.placement==='outcome');
  const renderLink=link=>`<a class="text-link case-external${link.placement==='outcome'?' story-outcome-cta':''}" href="${e(link.url)}" target="_blank" rel="noopener noreferrer">${e(link.label)}${link.showArrow === false ? '' : '<span class="external-link-icon" aria-hidden="true"></span>'}<span class="sr-only"> (opens in a new tab)</span></a>`;
+ const layout=c.visualStory;
+ const highlights=layout?layout.highlights.map(index=>s.beats[index]):s.beats;
+ const chapters=layout?.chapters.map(([title,indices,copy])=>`<section class="story-chapter">
+ <h3>${e(title)}</h3>
+ ${copy?`<p class="story-chapter-copy">${e(copy)}</p>`: ''}
+ ${renderBeats(id,c,indices.map(index=>s.beats[index]),'h4')}
+ </section>`).join('')||'';
  const facts=[['Role',c.role],['When',c.period],['Status',c.statusLines?c.statusLines.join(' · '):c.status]].filter(f=>f[1]);
  return `<div class="case-study visual-story">
  <p class="story-hook">${e(s.hook)}</p>
  <dl class="story-facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
+ ${c.overview? `<section class="project-overview" aria-labelledby="overview-title">
+ <h2 id="overview-title">At a glance</h2>
+ <dl>${[['What I delivered', c.overview.delivered], ['What I owned', c.overview.owned], ['Value', c.overview.value]].map(([label, text]) => `<div><dt>${label}</dt><dd>${e(text)}</dd></div>`).join('')}</dl>
+ </section>` : ''}
  ${s.journey.length?`<section class="story-journey" aria-label="How it grew"><h2>How it grew</h2><ol>${s.journey.map(([label,note])=>`<li><strong>${e(label)}</strong><span>${e(note)}</span></li>`).join('')}</ol></section>`:''}
- ${s.beats.length?`<ol class="story-beats">${s.beats.map((b,i)=>renderBeat(id,c,b,i)).join('')}</ol>`:'<p class="case-note">Screens for this story are on their way.</p>'}
+ ${s.beats.length?renderBeats(id,c,highlights):'<p class="case-note">Screens for this story are on their way.</p>'}
  ${s.result||s.lesson||c.signal?`<div class="story-outcome${outcomeLink?' has-cta':''}">${c.signal?`<div class="story-signal"><strong>${e(c.signal.value)}</strong><span>${e(c.signal.label)}</span></div>`:''}${s.result?`<div><h4>Where it landed</h4><p>${e(s.result)}</p></div>`:''}${s.lesson?`<div><h4>What I took from it</h4><p>${e(s.lesson)}</p></div>`:''}${outcomeLink?renderLink(outcomeLink):''}</div>`:''}
  ${c.quote?`<blockquote class="work-quote">${c.quote.label?`<div class="eyebrow quote-label">${e(c.quote.label)}</div>`:''}<p>“${e(c.quote.text)}”</p><footer><strong>${e(c.quote.person)}</strong>${c.quote.role?`<span>${e(c.quote.role)}</span>`:''}${c.quote.context?`<small>${e(c.quote.context)}</small>`:''}</footer></blockquote>`:''}
  ${links.filter(link=>link!==outcomeLink).map(renderLink).join('')}
- ${c.intro||c.problem?renderDetails(c):''}
+ ${c.intro||c.problem||chapters?renderDetails(c,chapters):''}
  </div>`;
 }
 // Native modal gives keyboard focus containment and Escape-to-close without a dependency.
@@ -183,9 +198,6 @@ document.addEventListener('DOMContentLoaded',()=>{
   const button=event.target.closest('[data-screen]');if(!button)return;
   activeCase=button.dataset.case;index=Number(button.dataset.screen);trigger=button;
   images=portfolioCases[activeCase].images;
-  if (button.hasAttribute('data-brand-cover')) {
-   images=[{src:'assets/projects/brand/brand-themes-hero.png',width:2942,height:1893,kind:'Brand Themes',caption:'Theme switching, typography and color palettes in Miro.'}, ...images];
-  }
   showScreen();dialog.showModal();document.body.classList.add('viewing-screen');
  });
  let touchX=null;

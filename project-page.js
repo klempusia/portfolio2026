@@ -34,10 +34,7 @@
   :`<div class="case-study visual-story"><p class="story-hook">${escapeHTML(meta.subtitle)}</p><p class="case-note">I’m putting this story together. More soon.</p></div>`;
  const pager=[prevId&&['Previous',prevId],nextId&&['Next',nextId]].filter(Boolean)
   .map(([k,pid])=>`<a class="pager-${k.toLowerCase()}" href="${projectURL(pid)}"><span>${k}</span><strong>${escapeHTML(titleOf(pid))}</strong></a>`).join('');
- const hero = id === 'brand-center'
-  ? '<figure class="brand-themes-hero"><img src="assets/projects/brand/brand-themes-hero.png" width="2942" height="1893" alt="A Miro board showing the Brand Themes menu alongside typography and color palettes." fetchpriority="high"></figure>'
-  : '';
- main.innerHTML=`${eyebrow?`<p class="eyebrow">${escapeHTML(eyebrow)}</p>`:''}<h1>${escapeHTML(title)}</h1>${hero}${body}<nav class="project-pager" aria-label="More projects">${pager}</nav>`;
+ main.innerHTML=`${eyebrow?`<p class="eyebrow">${escapeHTML(eyebrow)}</p>`:''}<h1>${escapeHTML(title)}</h1>${body}<nav class="project-pager" aria-label="More projects">${pager}</nav>`;
 })();
 // The title joins the back link once the page heading scrolls away.
 (() => {

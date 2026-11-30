@@ -1,6 +1,12 @@
 // Curated from the local work review dated 27 Oct 2026. Statuses are historical.
 const portfolioCases = {
   "knowledge": {
+    "visualStory": {"highlights": [2, 4], "chapters": [["The standalone Glean experiment", [0, 1]], ["Making AI answers traceable", [3]]]},
+    "overview": {
+      "delivered": "Glean reached general availability in September 2025. Copilot and Gemini entered private beta after my handover.",
+      "owned": "I led source selection and citation design, then brought those patterns into Sidekicks and the design system.",
+      "value": "Teams can use company knowledge on a Miro board and trace AI answers back to their sources."
+    },
     "title": "Knowledge Integrations",
     "subtitle": "From a standalone knowledge app to answers with sources, inside Miro.",
     "role": "Led design",
@@ -21,7 +27,7 @@ const portfolioCases = {
         {"image": 8, "title": "From question to canvas", "caption": "Ask in plain language, check the sources, then refine the query or start again."},
         {"image": 0, "title": "Bring sources together", "caption": "We moved from standalone integration apps to connectors in Sidekicks. People could now choose which knowledge sources to use without leaving the Miro AI chat."},
         {"image": 1, "title": "Show where it came from", "caption": "Every answer lists its sources, so people know what to trust."},
-        {"image": 4, "title": "Turn a source into work", "caption": "Drag a cited document straight onto the canvas, or add it with one click."}
+        {"image": 9, "title": "Turn a source into work", "caption": "Drag a cited document straight onto the canvas, or add it with one click."}
       ],
       "result": "Glean GA in Sep 2025. The citations I designed still power answers in Miro AI!",
       "lesson": "Design the activation path as carefully as the experience after it."
@@ -116,44 +122,55 @@ const portfolioCases = {
     "height": 1128,
     "caption": "Asking Glean a question and landing the answer on the board as sticky notes.",
     "kind": "Product recording"
+  },
+  {
+    "src": "assets/projects/knowledge/sidekick-citations-drag-drop.jpg",
+    "video": "assets/projects/knowledge/sidekick-citations-drag-drop.mp4",
+    "width": 1384,
+    "height": 1144,
+    "caption": "Dragging a cited source from a Sidekick answer onto the Miro canvas.",
+    "kind": "Product recording"
   }
 ]
   },
   "brand-center": {
+    "visualStory": {
+      "highlights": [0, 1],
+      "chapters": [
+        ["Set up and manage brand themes", [3], "I designed a guided path from creation to preview and publishing, with a central place to manage several themes, shared fonts, images and GIFs. In early beta, fixed colour roles confused admins and restricted their palettes. We let teams define their own colours, which gave them more flexibility and made AI styling harder to predict."],
+        ["Use brand styles on the canvas", [2, 4], "I redesigned the colour picker with the design-system team and reused the same theme-switching pattern for fills, borders and fonts. People could reach their brand styles from the contextual controls they already used."],
+        ["See and switch the theme in AI Chat", [], "I helped define how the agent chooses a theme when several are available. I designed an indicator for the active theme and a switcher so people could review or change it before generating content."],
+        ["Explore branded slide collections", [5], "Customers already had Slides in Miro. We explored how to make it easier to create presentations that follow their brand guidelines, especially when a team has several brand themes or uses both light and dark variants."]
+      ]
+    },
+    "overview": {
+      "delivered": "I led Brand Themes to public beta, including multi-theme admin tools and redesigned colour and font controls on the canvas.",
+      "owned": "I designed theme management and asset uploads, prototyped brand import, and designed theme switching on the canvas and in AI Chat.",
+      "value": "Teams can manage multiple brands in one place and carry the right colours and fonts into their boards and AI-generated content."
+    },
     "title": "Brand Themes",
     "subtitle": "A company’s brand, from admin settings to the canvas and AI.",
     "thumb": "assets/projects/brand/thumb.png",
     "role": "Lead product designer",
     "period": "Nov 2025 to Oct 2026",
-    "team": "In collaboration with product, engineering, design and content design teams",
     "status": "Public beta · as of Oct 2026",
-    "intro": "A brand system should help people create, not send them back to a guidelines PDF. I designed the core of Brand Center 2.0: how admins define themes, how people use them on a board, and how AI works with the same brand context.",
-    "problem": "Enterprise teams needed more than a single palette. They needed multiple brands, shared typography and consistent output across everyday canvas work and AI generation.",
-    "ownership": "I led the experience from early concepts and coded prototypes to the colour and font model, admin workflows, canvas controls and public beta. I worked with engineering, product and the design-system team to make the system coherent across those surfaces.",
-    "decisions": [
-      [
-        "Let teams define their own palettes",
-        "We started with a predefined structure for colours and typography to help brand admins build coherent brand systems and give the AI agent clearer guidance when generating content. In early beta tests, I saw that fixed colour roles confused users and limited how they could build their palettes. We removed those constraints so teams could define palettes that reflected their brands. That gave teams more flexibility, but left us with less control over how consistently the AI agent would apply those colours to what it generated."
-      ],
-      [
-        "Separate shared resources from individual themes",
-        "I designed creation, preview and publishing states, moved font management out of individual themes, and built a reusable theme tile pattern."
-      ],
-      [
-        "Bring the brand to where people create",
-        "The canvas colour picker was overdue for a refresh. Adding support for multiple brand themes gave me the opportunity to redesign it with the design system team. I used the same pattern for switching themes in the font selector and in the colour pickers for fills and borders. I also updated the controls across those selectors."
-      ],
-      [
-        "Make the AI agent’s theme choice visible",
-        "I worked on cues that show which brand theme the AI agent is using when it generates content. I also helped define how the agent should select a theme when more than one was a plausible choice."
-      ]
-    ],
+    "intro": "The challenge was to make the first theme easy to set up while giving enterprise admins room to manage several brands. I worked with product, engineering, design and content design to connect that admin experience to the canvas and AI.",
     "outcome": "The experience progressed through an internal release, an enterprise private beta and public beta. By October 2026, themes also connected to Board Gen V2 and MCP. It was too early to claim an adoption lift.",
     "learning": "Consistency is a system problem. The admin model, the everyday canvas controls and AI behaviour all have to agree on what a theme means.",
     "quote": {
       "text": "I would expect that anytime anyone ever created a slide in Miro, it would default to this branding.",
       "person": "Director of Agile Tooling",
       "label": "Customer insights"
+    },
+    "story": {
+      "beats": [
+        {"image": 1, "title": "Designing for first-time and advanced admins", "caption": "I designed a guided flow for first-time admins to create, preview and publish a theme. Advanced admins could manage multiple themes in one place and upload brand assets such as images and GIFs."},
+        {"image": 0, "title": "Find brand styles where you work", "caption": "I designed entry points for switching themes and applying brand colours and fonts across the canvas, including contextual menus and the fill, border and font pickers."},
+        {"image": 5, "title": "Redesigning the colour picker", "caption": "This design iteration after feedback shows how the active theme, personal colours and the full palette fit into the picker, alongside a menu for switching themes."},
+        {"image": 2, "title": "Prototyping brand import", "caption": "I designed a prototype for bringing an existing brand into Miro. The import flow shown here stayed at the concept stage."},
+        {"image": 3, "title": "Creating content on the canvas"},
+        {"image": 4, "title": "Previewing different themes in the slide picker", "caption": "The prototype let people switch themes while browsing a collection and see each layout update before adding it to a deck. Testing with beta customers showed that they rarely needed to switch themes when choosing slide layouts. We kept the work at the prototype stage and put development time into more common workflows."}
+      ]
     },
     "images": [
       {
@@ -172,10 +189,47 @@ const portfolioCases = {
         "height": 1594,
         "caption": "The admin view: a shared place to create and manage multiple themes.",
         "kind": "Design screen"
+      },
+      {
+        "src": "assets/projects/brand/brand-import-concept.jpg",
+        "video": "assets/projects/brand/brand-import-concept.mp4",
+        "width": 1920,
+        "height": 1110,
+        "caption": "Brand Import concept: We explored how admins could import their brand into Miro. This version of the flow stayed at the prototype stage.",
+        "kind": "Prototype exploration"
+      },
+      {
+        "src": "assets/projects/brand/brand-create-prototype.jpg",
+        "video": "assets/projects/brand/brand-create-prototype.mp4",
+        "width": 1814,
+        "height": 1080,
+        "caption": "Creating a prototype with Brand Themes on the Miro canvas.",
+        "kind": "Prototype recording"
+      },
+      {
+        "src": "assets/projects/brand/slides-brand-exploration.jpg",
+        "video": "assets/projects/brand/slides-brand-exploration.mp4",
+        "width": 686,
+        "height": 856,
+        "caption": "Prototype walkthrough showing slide collections and branded template previews in the Slides picker.",
+        "kind": "Prototype exploration"
+      },
+      {
+        "src": "assets/projects/brand/color-picker-iteration.png",
+        "width": 1391,
+        "height": 723,
+        "caption": "Revised colour picker states showing theme swatches, all colours and the Brand Themes switcher.",
+        "kind": "Design iteration"
       }
     ]
   },
   "curated-templates": {
+    "visualStory": {"highlights": [0, 2], "chapters": [["Testing how company templates appear on Home", [1]]]},
+    "overview": {
+      "delivered": "Admin Curated Solutions reached private beta before it was paused. Template Picker onboarding shipped separately.",
+      "owned": "I led the admin experience from concepts to beta and designed the picker onboarding.",
+      "value": "Companies can put recommended templates where teammates start their work."
+    },
     "title": "Curated Templates",
     "subtitle": "Helping people find the ways of working their company actually recommends.",
     "role": "Lead / sole designer for Admin Curated Solutions",
@@ -215,6 +269,14 @@ const portfolioCases = {
         "kind": "Design concept"
       },
       {
+        "src": "assets/projects/acs/visual-interaction-variants.jpg",
+        "video": "assets/projects/acs/visual-interaction-variants.mp4",
+        "width": 1964,
+        "height": 1182,
+        "caption": "Exploring visual treatments and interaction patterns for company templates on Miro Home.",
+        "kind": "Prototype exploration"
+      },
+      {
         "src": "assets/projects/acs/06.png",
         "width": 1526,
         "height": 924,
@@ -224,6 +286,12 @@ const portfolioCases = {
     ]
   },
   "google-chat": {
+    "visualStory": {"highlights": [0], "chapters": [["Keeping up with board activity in Chat", [1]], ["Working together in Google Meet", [2]]]},
+    "overview": {
+      "delivered": "The Google Chat integration launched in November 2025. Smart Screenshot shipped earlier that year.",
+      "owned": "I designed Chat flows and notifications, led launch QA and designed the Smart Screenshot add-on panel.",
+      "value": "Teams can keep up with board activity in Chat and refresh board snapshots in Docs and Slides."
+    },
     "title": "Google × Miro",
     "subtitle": "Keeping collaboration connected across Google Workspace.",
     "role": "Lead product designer",
@@ -265,10 +333,24 @@ const portfolioCases = {
         "height": 1688,
         "caption": "Board notifications and the command menu inside Google Chat.",
         "kind": "Design screen"
+      },
+      {
+        "src": "assets/projects/google/miro-in-google-meet.jpg",
+        "video": "assets/projects/google/miro-in-google-meet.mp4",
+        "width": 1318,
+        "height": 912,
+        "caption": "Demo: bringing a Miro board into a Google Meet call.",
+        "kind": "Integration demo"
       }
     ]
   },
   "microsoft-work": {
+    "visualStory": {"highlights": [0, 2], "chapters": [["Exploring content creation from Copilot", [1]]]},
+    "overview": {
+      "delivered": "Copilot and migration flows shipped. Microsoft showed our demos at Build and Ignite.",
+      "owned": "I led Microsoft 365 migration design and built and recorded the animated Build prototype.",
+      "value": "Teams can use meeting recaps and existing Microsoft 365 files as a starting point for work in Miro."
+    },
     "title": "Microsoft × Miro",
     "subtitle": "From meeting recaps to a shared canvas and a demo on the Build stage.",
     "role": "Lead product designer",
@@ -306,6 +388,14 @@ const portfolioCases = {
         "kind": "Partner demo prototype"
       },
       {
+        "src": "assets/projects/microsoft/copilot-stickies.jpg",
+        "video": "assets/projects/microsoft/copilot-stickies.mp4",
+        "width": 1920,
+        "height": 1260,
+        "caption": "Requesting Miro sticky notes from Copilot in Microsoft Teams.",
+        "kind": "Integration walkthrough"
+      },
+      {
         "src": "assets/projects/microsoft/05.png",
         "width": 1440,
         "height": 1024,
@@ -315,6 +405,11 @@ const portfolioCases = {
     ]
   },
   "action-shortcuts": {
+    "overview": {
+      "delivered": "I handed off the first version in November 2024. The feature reached general availability in August 2026.",
+      "owned": "I was the sole designer of the initial flows, configuration and selection behaviour.",
+      "value": "Teams can run repeatable workflows from a button on the board."
+    },
     "title": "Action Shortcuts",
     "subtitle": "A small button that makes a repeatable workflow easier to run.",
     "role": "Sole product designer of the first version",
@@ -349,10 +444,23 @@ const portfolioCases = {
         "height": 780,
         "caption": "Configuring an AI action: source, prompt and destination alongside the board.",
         "kind": "First-version design"
+      },
+      {
+        "src": "assets/projects/action/action-shortcuts-demo.jpg",
+        "video": "assets/projects/action/action-shortcuts-demo.mp4",
+        "width": 1920,
+        "height": 1094,
+        "caption": "One button, a configurable workflow. I designed how people connect an AI action to board content, choose a prompt and set where the output goes.",
+        "kind": "First-version walkthrough"
       }
     ]
   },
   "context-toolbars": {
+    "overview": {
+      "delivered": "I delivered research findings, toolbar proposals for five widget types and a shadow build.",
+      "owned": "I analysed existing controls, prototyped variants and partnered with the design lead on five customer sessions.",
+      "value": "The proposals explored how to keep common editing actions close while reducing toolbar clutter."
+    },
     "title": "Contextual Toolbars",
     "subtitle": "Fewer controls are only useful if the right ones stay close.",
     "role": "Contributing designer; initiative led by Robert Kortenoeven",
@@ -396,6 +504,12 @@ const portfolioCases = {
     ]
   },
   "sisu-camp": {
+    "visualStory": {"highlights": [0, 2], "chapters": [["Designing the flip-card experience", [1]]]},
+    "overview": {
+      "delivered": "I built a four-week camp in Atlas, Miro’s internal tool for sharing design project updates.",
+      "owned": "I designed and coded the weekly prompts, flip cards, activity feed and Sisu levels.",
+      "value": "The camp gave designers a reason to take breaks and made those moments visible to teammates."
+    },
     "title": "Sisu Camp",
     "subtitle": "A four-week summer camp for Miro’s design org, built into Atlas.",
     "cover": { "src": "assets/projects/sisu/preview.jpg", "width": 1200, "height": 581 },
@@ -460,6 +574,12 @@ const portfolioCases = {
 // Imported from Anna’s previous public portfolio; Dad Game supplied directly by Anna.
 Object.assign(portfolioCases, {
   "uizard": {
+    "visualStory": {"highlights": [0, 2], "chapters": [["Refining the import workflow", [1]]]},
+    "overview": {
+      "delivered": "A Figma-to-Uizard plugin that reached 42.6k users, as reported in my previous portfolio.",
+      "owned": "I designed the plugin and refined the flow through research and iterative testing.",
+      "value": "Teams can turn Figma components into interactive prototypes without rebuilding them."
+    },
     "title": "Figma to Uizard",
     "subtitle": "From a Figma design system to an interactive Uizard prototype.",
     "role": "Product Designer",
@@ -506,6 +626,12 @@ Object.assign(portfolioCases, {
     }
   },
   "dealfront-ui": {
+    "visualStory": {"highlights": [0, 3], "chapters": [["Applying the shared UI to everyday workflows", [1, 2]]]},
+    "overview": {
+      "delivered": "The updated UI rolled out across components from Leadfeeder and Echobot.",
+      "owned": "I contributed to the design system, dashboards and the Web Visitors, Promote and Integrations experiences.",
+      "value": "Customers moving between the two products get a more consistent interface."
+    },
     "title": "Bringing two products together in Dealfront",
     "subtitle": "Leadfeeder and Echobot had become one company. My job was to help make them feel like one product.",
     "role": "Product Designer",
@@ -570,6 +696,12 @@ Object.assign(portfolioCases, {
     "outcome": "The new UI was rolled out across components originating from both Leadfeeder and Echobot."
   },
   "dealfront-integrations": {
+    "visualStory": {"highlights": [0, 1], "chapters": [["Connecting visits to sales and marketing workflows", [2, 3, 4]]]},
+    "overview": {
+      "delivered": "An integration catalogue, CRM setup flows and connected data in Web Visitors.",
+      "owned": "I helped design account-level integration management and where connected data appeared in the product.",
+      "value": "Sales and marketing teams can act on website visits in the tools they already use."
+    },
     "title": "Dealfront Integrations",
     "subtitle": "Give website visits a place in the sales and marketing workflow.",
     "role": "Product Designer",
@@ -625,6 +757,11 @@ Object.assign(portfolioCases, {
     ]
   },
   "revotv": {
+    "overview": {
+      "delivered": "Remote-first navigation flows, clickable prototypes and high-fidelity TVBox screens.",
+      "owned": "I led UX and UI from viewer research through testing and worked with engineering on hardware constraints.",
+      "value": "Viewers with varied habits have a clearer way to navigate, select and go back with the remote."
+    },
     "title": "RevoTV",
     "subtitle": "Designing a TV interface around the buttons on the remote.",
     "role": "UX/UI Design Lead",
@@ -669,6 +806,11 @@ Object.assign(portfolioCases, {
     "decisions": []
   },
   "tomtom": {
+    "overview": {
+      "delivered": "UX designs for TomTom’s travel and traffic information portal.",
+      "owned": "I designed ways to present real-time data and navigate the portal.",
+      "value": "Travellers can find and make sense of live traffic information more easily."
+    },
     "title": "TomTom",
     "subtitle": "Travel and traffic information, made easier to navigate.",
     "role": "UX Designer",
@@ -680,7 +822,7 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/1754a986-624e-4743-83a4-9325293d1b34.png",
         "width": 1667,
         "height": 1000,
-        "caption": "TomTom Travel and Traffic Information",
+        "caption": "Presenting live travel and traffic information in the TomTom portal.",
         "kind": "Project screen"
       }
     ],
@@ -691,6 +833,12 @@ Object.assign(portfolioCases, {
     }
   },
   "uol": {
+    "visualStory": {"highlights": [1, 4], "chapters": [["Researching how people find university information", [0]], ["Testing navigation and bringing it into the portal", [2, 3]]]},
+    "overview": {
+      "delivered": "The main University of Lodz site launched in March 2021, with a shared structure for thirteen departments.",
+      "owned": "I led UX, designed the information architecture and interactions, and took them from workshops through testing.",
+      "value": "Applicants, students and staff can start from their role or a department to find relevant information."
+    },
     "title": "University of Lodz",
     "subtitle": "One university, thirteen departments and more than one way in.",
     "role": "UX Lead",
@@ -782,6 +930,14 @@ Object.assign(portfolioCases, {
         "height": 853,
         "caption": "Three multiportal views showing the visuals and design language developed by Directors.",
         "kind": "High-fidelity mockups"
+      },
+      {
+        "src": "assets/projects/uol/university-portal-walkthrough.jpg",
+        "video": "assets/projects/uol/university-portal-walkthrough.mp4",
+        "width": 1920,
+        "height": 1184,
+        "caption": "A walkthrough of the University of Lodz portal.",
+        "kind": "Portal walkthrough"
       }
     ],
     "story": {
@@ -806,6 +962,11 @@ Object.assign(portfolioCases, {
           "image": 11,
           "title": "Build a shared home for the university",
           "caption": "I worked with developers as the visual design went into production, filling gaps in the designs and refining interactions as the site took shape."
+        },
+        {
+          "image": 12,
+          "title": "The portal in motion",
+          "caption": "A walkthrough of the university site. I led the UX, information architecture and interaction design. Directors developed the visuals and design language."
         }
       ],
       "result": "The main university site went live in March 2021. The department sites were still preparing their content at that point."
@@ -817,6 +978,11 @@ Object.assign(portfolioCases, {
     }
   },
   "polcrux": {
+    "overview": {
+      "delivered": "I designed and built the Polcrux Group website from concept to launch.",
+      "owned": "I owned research, personas, information architecture and implementation as a one-person team.",
+      "value": "The mattress manufacturer gained a complete web presence."
+    },
     "title": "Polcrux",
     "subtitle": "From research to a live website.",
     "role": "Product Designer",
@@ -828,7 +994,7 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/7fe049f6-66e1-4cbc-8f08-685039a16b2e.png",
         "width": 1920,
         "height": 1066,
-        "caption": "Polcrux - Web content design",
+        "caption": "Giving the mattress manufacturer a web presence with a site I researched, designed and built.",
         "kind": "Project screen"
       }
     ],
@@ -839,6 +1005,11 @@ Object.assign(portfolioCases, {
     }
   },
   "financial-services": {
+    "overview": {
+      "delivered": "Interface designs for financial-service applications, with support during development.",
+      "owned": "I researched daily work onsite in client offices and translated it into UI designs.",
+      "value": "The interfaces were designed around the tasks people actually perform at work."
+    },
     "title": "Financial services",
     "subtitle": "Research in the workplace. Interfaces grounded in real tasks.",
     "role": "UX Designer",
@@ -850,13 +1021,18 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/973256f5-8fd6-498a-bf23-4e75747032ba.png",
         "width": 1000,
         "height": 667,
-        "caption": "Design for Financial Services",
+        "caption": "Translating onsite research into an interface for everyday financial work.",
         "kind": "Project screen"
       }
     ],
     "decisions": []
   },
   "healthcare": {
+    "overview": {
+      "delivered": "UX designs for a healthcare web application.",
+      "owned": "I led UX design for workflows involving complex medical data.",
+      "value": "The interface was designed to make medical information easier for providers to work with."
+    },
     "title": "Healthcare web application",
     "subtitle": "Making complex medical information easier to work with.",
     "role": "UX Lead",
@@ -868,13 +1044,18 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/787b1e4f-4f67-4c25-80f4-2ebb33639160.png",
         "width": 1920,
         "height": 1306,
-        "caption": "Web application for Healthcare",
+        "caption": "Organising complex medical information for healthcare providers.",
         "kind": "Project screen"
       }
     ],
     "decisions": []
   },
   "grading": {
+    "overview": {
+      "delivered": "An interface design for a university grading system.",
+      "owned": "I researched student and faculty needs and designed the assessment workflow.",
+      "value": "The design gave students and educators a clearer way to work through assessments."
+    },
     "title": "University grading system",
     "subtitle": "A clearer assessment workflow for students and educators.",
     "role": "UX Designer",
@@ -886,13 +1067,18 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/2d1526f9-4305-4c56-8d65-bbac020f3734.png",
         "width": 1920,
         "height": 1250,
-        "caption": "Grading system for University",
+        "caption": "Designing an assessment workflow informed by research with students and faculty.",
         "kind": "Project screen"
       }
     ],
     "decisions": []
   },
   "tax-calculations": {
+    "overview": {
+      "delivered": "A Windows application that automated many manual tax calculations on investment transactions.",
+      "owned": "I researched the workflow onsite, designed the UX and UI, and tested a clickable prototype with staff.",
+      "value": "Bank staff can focus on verifying results and handling exceptions instead of calculating by hand."
+    },
     "title": "Tax calculations",
     "subtitle": "From manual calculations to a focused banking workflow.",
     "role": "UX Designer",
@@ -925,6 +1111,11 @@ Object.assign(portfolioCases, {
     "outcome": "The application automated many of the calculations staff had done by hand. That shifted the daily workflow from working out the numbers to reviewing results and addressing the tasks that needed human attention."
   },
   "ev-concept": {
+    "overview": {
+      "delivered": "A mobile app concept that combines calendar appointments with vehicle status.",
+      "owned": "I designed the experience for checking charge and suggesting stops or travel options.",
+      "value": "Drivers can plan around upcoming meetings and know when they’ll need to charge."
+    },
     "title": "EV companion",
     "subtitle": "A calendar that knows when the car needs charging.",
     "role": "UX Designer",
@@ -936,13 +1127,18 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/67e5aca8-2d3c-4bd7-ab66-ce20e7264a53.png",
         "width": 1317,
         "height": 965,
-        "caption": "EV vehicle integration mobile app | Concept",
+        "caption": "Using calendar appointments and vehicle status to suggest when and where to charge. Mobile app concept.",
         "kind": "Project screen"
       }
     ],
     "decisions": []
   },
   "time-management": {
+    "overview": {
+      "delivered": "A modular time-management design built around native components.",
+      "owned": "I designed the structure for white-label implementation and flexible branding.",
+      "value": "Organisations can apply their own brand while keeping a consistent experience."
+    },
     "title": "Time management",
     "subtitle": "A flexible system that different organisations can make their own.",
     "role": "UX Designer",
@@ -954,13 +1150,18 @@ Object.assign(portfolioCases, {
         "src": "assets/projects/archive/8e1b13da-0a4c-4a69-8bf6-9f14f2d66a38.png",
         "width": 1920,
         "height": 1156,
-        "caption": "Time management mobile app",
+        "caption": "Using native components and modular layouts to support multiple organisations’ brands.",
         "kind": "Project screen"
       }
     ],
     "decisions": []
   },
   "dad-game": {
+    "overview": {
+      "delivered": "A playable Father’s Day quest made as a family gift.",
+      "owned": "I designed and coded the game with AI assistance and co-designed the story with Zofia and Tymoteusz.",
+      "value": "Familiar moments from family life became a game made especially for Dad."
+    },
     "title": "Dad Game",
     "subtitle": "A Father’s Day quest, made by the people who know Dad best.",
     "role": "Game creator, designer & developer",
